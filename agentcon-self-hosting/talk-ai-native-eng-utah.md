@@ -343,14 +343,14 @@ section { font-size: 28px; } p { margin: 0.3em 0; }
 
 ## Guardrails Change Completion Rates
 
-![width:1100px](demo/out/ladder-both.png)
+![width:1140px](demo/out/ladder-three.png)
 
-Same tasks, same harness, bare vs. guardrails. Light bars: the code was right, but the run never called `done`.
+Light bars: the code was right, but the run never called `done`. **Guardrails helped the 20B finish. They could not rescue the 2B.**
 
 Forge's original 8B results: [CAIS 2026 demo and paper](https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/)
 
 <!-- Read the chart as completion, not intelligence. Left: Qwen3.8-27B on the 5090 finishes
-every task with or without guardrails (4-5 runs per bar). Right: gpt-oss-20B on a laptop
+every task with or without guardrails (4-5 runs per bar). Middle: gpt-oss-20B on a laptop
 (10 runs per bar). On the three fix-the-failing-tests rungs (1, 2 and 3 bugs) the 20B fixed
 the code in 100% of bare runs, but only 20%, 40% and 0% of them finished by calling done;
 it stopped with a plain-text reply. With guardrails one nudge ("respond with a tool call")
@@ -359,6 +359,10 @@ got it to finish 10 of 10 on each rung, at about one extra turn. The 4-bug rung 
 steady slope. These guardrails fixed "never signals completion", not wrong code. Zambelli's
 compounding argument still explains why it matters: 90% per-step accuracy across five
 required steps gives roughly a 41% chance of at least one failure, 1 - 0.9^5 ≈ 0.41.
+Right: LFM3-Audio-2B on a laptop (10 runs per bar) completed 0 of 50 runs bare and 0 of 50
+with guardrails. On the bug tasks it hit the 30-turn limit every time and never fixed the code.
+The access task text leaves out one detail its checker needs (the connector kind), so do not
+lean on that LFM3 bar. Guardrails help a model that can do the work finish it.
 Runs, code and the replay are in agentcon-self-hosting/demo. -->
 
 ---
