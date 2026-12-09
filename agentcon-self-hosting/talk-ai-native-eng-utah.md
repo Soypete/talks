@@ -2,18 +2,52 @@
 marp: true
 theme: gaia
 paginate: true
+style: |
+  /* SoyPeteTech design system: plum, cyan, teal, orange, black outlines, hard shadows */
+  @font-face { font-family: "Fredoka"; font-weight: 300 700; src: url("assets/fonts/fredoka.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("assets/fonts/atkinson-400.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("assets/fonts/atkinson-700.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); }
+  section { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-size: 33px; letter-spacing: 0; color: #1b0b17; background: linear-gradient(#00c89a, #00c89a) 0 100% / 100% 12px no-repeat, linear-gradient(#000, #000) 0 100% / 100% 16px no-repeat, #fff; }
+  section h1, section h2, section h3 { font-family: "Fredoka", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; color: #6f2d5f; }
+  section strong, section b { color: inherit; font-weight: 700; }
+  section a { color: #6f2d5f; }
+  section code { font-family: "JetBrains Mono", Menlo, monospace; font-weight: 600; background: #1b0b17; color: #fff; border-radius: 6px; }
+  section pre { background: #1b0b17; border: 3px solid #000; border-radius: 14px; box-shadow: 6px 6px 0 #6f2d5f; padding: 0.5em 0.7em; }
+  section pre code { background: transparent; }
+  section pre code .hljs-string { color: #00c89a; }
+  section pre code .hljs-keyword, section pre code .hljs-type { color: #00cfff; }
+  section table { border-collapse: collapse; border: 3px solid #000; box-shadow: 6px 6px 0 #000; }
+  section table th { background: #6f2d5f !important; color: #fff !important; border: 2px solid #000; }
+  section table td { background: #fff !important; color: #1b0b17 !important; border: 2px solid #000; }
+  section table tr:nth-child(even) td { background: #f5edf3 !important; }
+  section::after { font-family: "JetBrains Mono", Menlo, monospace; font-weight: 700; font-size: 22px; color: #6f2d5f; bottom: 24px; }
+  section.lead { color: #fff; background: linear-gradient(#00c89a, #00c89a) 0 100% / 100% 12px no-repeat, linear-gradient(#000, #000) 0 100% / 100% 16px no-repeat, #6f2d5f; }
+  section.lead h1 { color: #fff; text-shadow: 4px 4px 0 #000; }
+  section.lead h2, section.lead h3, section.lead a { color: #00cfff; }
+  section.lead::after { color: #fff; }
+  section.lead pre { box-shadow: 6px 6px 0 #000; }
+  section.robot { padding-right: 500px; }
+  section.robot h1, section.robot h2, section.robot p { text-align: left; }
+  section .disc { position: absolute; right: 60px; top: 150px; width: 380px; height: 380px; box-sizing: border-box; border-radius: 50%; background: #00cfff; border: 6px solid #000; box-shadow: 12px 12px 0 #000; }
+  section .disc img { position: absolute; left: 34px; top: 34px; width: 300px; height: 300px; object-fit: contain; }
+  section .logo { position: absolute; left: 70px; top: 44px; width: 76px; height: 76px; }
 title: "Self-Hosting Agents: What Changes When Models Become Infrastructure"
 description: When sustained agent token use makes efficient local inference a first-class infrastructure concern
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead robot -->
+
+<div class="disc"><img src="assets/brand/pedrobot-professor.png" alt=""></div>
+
+<img class="logo" src="assets/brand/spt-logo-standard-bluepurple.png" alt="">
 
 # Self-Hosting Agents
 
 ## What Changes When Models Become Infrastructure
 
 Miriah Peterson · @Soypete<br>
-AI Native Engineering Utah · December 8, 2026
+AI Native Engineering Utah<br>December 8, 2026
 
 ---
 
@@ -94,8 +128,7 @@ data centers to get more training-->
 
 ---
 
-<!-- _backgroundColor: #14202e -->
-<!-- _color: #ffffff -->
+<!-- _class: lead -->
 
 ## Open Weights Got Good. Now Where Do They Run?
 
@@ -119,6 +152,10 @@ the dark background. -->
 
 ---
 
+
+<style scoped>
+section { font-size: 30px; }
+</style>
 
 ## Choosing Hardware: Start With Memory
 
@@ -292,7 +329,9 @@ Agentware package the reliability mechanisms for other harnesses. -->
 
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead robot -->
+
+<div class="disc"><img src="assets/brand/pedrobot-happy.png" alt=""></div>
 
 # Demo: Talk to Pedro
 
@@ -391,7 +430,9 @@ Sources: https://docs.vllm.ai, https://docs.sglang.ai and https://github.com/ggm
 
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead robot -->
+
+<div class="disc"><img src="assets/brand/pedrobot-confused.png" alt=""></div>
 
 # Back to the Problem
 
@@ -648,14 +689,16 @@ a real operational cost of treating a self-hosted model as infrastructure. -->
 CEO, Haikei Labs · Co-host, **Domesticating AI** podcast
 
 <div style="display:flex;gap:56px;justify-content:center;margin-top:20px">
-  <div style="text-align:center"><img src="assets/qr/connect.png" style="width:310px;height:310px;box-sizing:border-box;padding:28px;background:#fff"><br><b>Connect</b><br><small>all my links</small></div>
-  <div style="text-align:center"><img src="assets/qr/playground.jpg" style="width:310px;height:310px;box-sizing:border-box;padding:0px;background:#fff"><br><b>Playground</b><br><small>playground.haikeilabs.com</small></div>
-  <div style="text-align:center"><img src="assets/qr/haikeilabs.jpg" style="width:310px;height:310px;box-sizing:border-box;padding:0px;background:#fff"><br><b>Haikei Labs</b><br><small>haikeilabs.com</small></div>
+  <div style="text-align:center"><img src="assets/qr/connect.png" style="width:310px;height:310px;box-sizing:border-box;padding:28px;background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000"><br><b>Connect</b><br><small>all my links</small></div>
+  <div style="text-align:center"><img src="assets/qr/playground.jpg" style="width:310px;height:310px;box-sizing:border-box;padding:0px;background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000"><br><b>Playground</b><br><small>playground.haikeilabs.com</small></div>
+  <div style="text-align:center"><img src="assets/qr/haikeilabs.jpg" style="width:310px;height:310px;box-sizing:border-box;padding:0px;background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000"><br><b>Haikei Labs</b><br><small>haikeilabs.com</small></div>
 </div>
 
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead robot -->
+
+<div class="disc"><img src="assets/brand/pedrobot-professor.png" alt=""></div>
 
 # Appendix
 
@@ -711,6 +754,10 @@ CAIS 2026 demo/paper: https://www.caisconf.org/program/2026/demos/forge-agentic-
 Author discussion and results context: https://news.ycombinator.com/item?id=48192383 -->
 
 ---
+
+<style scoped>
+section { font-size: 28px; }
+</style>
 
 ## Why Forge Does “Crazy” Stuff
 
@@ -848,6 +895,10 @@ takes about 20 seconds and needs Tailscale. -->
 and say the line. This is the emotional pivot: the old consumer constraint has changed. -->
 
 ---
+
+<style scoped>
+section { font-size: 29px; }
+</style>
 
 ## Term to Know: MoE
 
