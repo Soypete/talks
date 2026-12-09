@@ -432,24 +432,24 @@ is cost per completed job, not cost per prompt. -->
 
 ---
 
-## Reliability Multiplies the Bill
+## Reliability Lowers the Bill
 
 ```text
 bad call → error → retry → corrected call → verification
 ```
 
-One mistake can add several turns—or restart the job.
+Every mistake adds turns, and every turn costs tokens.
 
 - rescue parsing reuses output already generated
 - corrective nudges avoid blind retries
 - compaction reduces every remaining turn
 
-**Reliability guardrails are also token controls.**
+**Fewer mistakes → fewer tokens → a smaller bill.**
 
 <!-- A malformed call consumes output tokens; the error becomes input; the retry
 replays context; verification adds another turn. A late failure carries the most
 accumulated context. If the harness gives up and restarts, it may repay the entire
-job. Tie this back to why Forge does seemingly crazy recovery work. -->
+job. So catching mistakes early lowers the number of tokens, and that lowers the bill. -->
 
 ---
 
