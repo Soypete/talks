@@ -220,6 +220,30 @@ multimodal input, tool calling, and reasoning. For agents, tool calling and reas
 important filter. The video is a Domesticating AI episode with Daniel Dowler of Red Hat. -->
 ---
 
+<style scoped>
+section { font-size: 31px; }
+</style>
+
+## Pick the Engine for the Job
+
+| **vLLM** | **SGLang** | **llama.cpp** |
+|---|---|---|
+| **production serving** | **RL** | **System 1 models** |
+| NVIDIA throughput | fast rollouts | small, quick decisions |
+| continuous batching | prefix caching | GGUF quantizations |
+| scheduling + metrics | structured output | runs on most hardware |
+
+**All three have OpenAI-compatible APIs, so the agent code stays the same.**
+
+<!-- vLLM for a dedicated NVIDIA server where concurrency matters. SGLang for RL (reinforcement
+learning): training needs many generated rollouts, and they often share a prefix.
+llama.cpp for System 1 models: small, fast models that do one quick job, like LFM3, the ears
+and voice of Pedro, the voice agent in the demo later. It also runs larger models; Qwen on my GPU server uses llama.cpp too.
+I would not use Ollama or LM Studio as my production serving layer.
+Sources: https://docs.vllm.ai, https://docs.sglang.ai and https://github.com/ggml-org/llama.cpp -->
+
+---
+
 
 ## What the Model and the Engine Do
 
@@ -403,30 +427,6 @@ While Pi works, Pedro says "Let me look that up." or "Let me look at your email.
 Before showing the audit log, check that no real names, addresses or ids are on the screen.
 Pi looks up its model in Kei for each request, so the next question uses the new one.
 If something is down, go to the backup slide, the first one in the appendix. -->
-
----
-
-<style scoped>
-section { font-size: 31px; }
-</style>
-
-## Pick the Engine for the Job
-
-| **vLLM** | **SGLang** | **llama.cpp** |
-|---|---|---|
-| **production serving** | **RL** | **System 1 models** |
-| NVIDIA throughput | fast rollouts | small, quick decisions |
-| continuous batching | prefix caching | GGUF quantizations |
-| scheduling + metrics | structured output | runs on most hardware |
-
-**All three have OpenAI-compatible APIs, so the agent code stays the same.**
-
-<!-- vLLM for a dedicated NVIDIA server where concurrency matters. SGLang for RL (reinforcement
-learning): training needs many generated rollouts, and they often share a prefix.
-llama.cpp for System 1 models: small, fast models that do one quick job, like LFM3 as Pedro's ears
-and voice. It also runs larger models; Qwen on my GPU server uses llama.cpp too.
-I would not use Ollama or LM Studio as my production serving layer.
-Sources: https://docs.vllm.ai, https://docs.sglang.ai and https://github.com/ggml-org/llama.cpp -->
 
 ---
 
