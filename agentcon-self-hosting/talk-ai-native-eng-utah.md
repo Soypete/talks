@@ -299,60 +299,6 @@ chart if people ask. -->
 
 ---
 
-## What Does “Reasoning” Mean Here?
-
-The harness asks the model to repeatedly choose the next step:
-
-```text
-interpret the request
-        ↓
-choose an action or tool
-        ↓
-observe the result
-        ↓
-decide: continue, recover, or stop
-```
-
-**Ambiguity creates decisions before the real work even begins.**
-
-<!-- OpenCode makes this loop easy to see. Give it a request and watch it interpret
-the task, inspect files or search for context, choose a tool, read the result, and
-decide whether it has enough information to act or stop. “Thinking” is not magic and
-this talk does not depend on exposing private chain of thought. Operationally,
-reasoning is the model inferring enough about intent and state to choose the next
-action. ReAct describes the same pattern as interleaved reasoning, actions, and
-observations. Ambiguity adds decisions before the real work begins; every choice is
-another opportunity for a wrong tool, extra turn, or over-the-wire call. Source: Yao
-et al., “ReAct: Synergizing Reasoning and Acting in Language Models,”
-https://arxiv.org/abs/2210.03629 -->
-
----
-
-## The Harness Is the Agent System
-
-```text
-request
-  ↓
-workflow + scoped tools + state
-  ↓
-model chooses one next action
-  ↓
-validate → execute → observe → retry or stop
-  ↓
-telemetry + durable result
-```
-
-**The model supplies judgment. The harness supplies reliability.**
-
-<!-- Slow down here. A harness is not merely the library that sends a prompt. It
-owns the loop around the model: task decomposition, which tools are visible, durable
-state, context assembly, validation, execution, retry policy, stopping conditions,
-and observability. This is why a smaller model can succeed: more of the job is made
-deterministic outside inference. Pedro CLI is my hand-rolled example; Forge and Pedro
-Agentware package the reliability mechanisms for other harnesses. -->
-
----
-
 <!-- _class: lead robot -->
 
 <div class="disc"><img src="assets/brand/pedrobot-happy.png" alt=""></div>
@@ -892,6 +838,60 @@ pedro-ops, the benchmark folder -->
 warmup request is discarded, then three streamed requests, then the summary with TTFT,
 prompt and generation tokens per second, and p50/p95 latency. It
 takes about 20 seconds and needs Tailscale. -->
+
+---
+
+## What Does “Reasoning” Mean Here?
+
+The harness asks the model to repeatedly choose the next step:
+
+```text
+interpret the request
+        ↓
+choose an action or tool
+        ↓
+observe the result
+        ↓
+decide: continue, recover, or stop
+```
+
+**Ambiguity creates decisions before the real work even begins.**
+
+<!-- OpenCode makes this loop easy to see. Give it a request and watch it interpret
+the task, inspect files or search for context, choose a tool, read the result, and
+decide whether it has enough information to act or stop. “Thinking” is not magic and
+this talk does not depend on exposing private chain of thought. Operationally,
+reasoning is the model inferring enough about intent and state to choose the next
+action. ReAct describes the same pattern as interleaved reasoning, actions, and
+observations. Ambiguity adds decisions before the real work begins; every choice is
+another opportunity for a wrong tool, extra turn, or over-the-wire call. Source: Yao
+et al., “ReAct: Synergizing Reasoning and Acting in Language Models,”
+https://arxiv.org/abs/2210.03629 -->
+
+---
+
+## The Harness Is the Agent System
+
+```text
+request
+  ↓
+workflow + scoped tools + state
+  ↓
+model chooses one next action
+  ↓
+validate → execute → observe → retry or stop
+  ↓
+telemetry + durable result
+```
+
+**The model supplies judgment. The harness supplies reliability.**
+
+<!-- Slow down here. A harness is not merely the library that sends a prompt. It
+owns the loop around the model: task decomposition, which tools are visible, durable
+state, context assembly, validation, execution, retry policy, stopping conditions,
+and observability. This is why a smaller model can succeed: more of the job is made
+deterministic outside inference. Pedro CLI is my hand-rolled example; Forge and Pedro
+Agentware package the reliability mechanisms for other harnesses. -->
 
 ---
 
