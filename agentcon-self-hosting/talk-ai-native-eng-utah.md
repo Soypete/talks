@@ -451,6 +451,28 @@ problem grows with success. -->
 
 ---
 
+## Cost Is Just the Risk We Feel First
+
+The more agents automate for us, the more of our information is:
+
+- **given to AI:** email, files, code, credentials
+- **sent over the wire:** to models, tools and other services
+- **exposed to traps:** honeypots and honeytokens
+
+**The bill shows up right away. A leak may not.**
+
+<!-- Agents are expensive, but cost is not the only risk. It is the one we feel first, because we get a bill.
+Every task we hand over gives the agent more of our information, and each tool call can send some of it
+somewhere else.
+A honeypot is a fake system set up to attract visitors and record what they do. A honeytoken is fake data,
+like a planted key, that raises an alert when someone uses it. Defenders use both to catch attackers. An
+agent that follows whatever it finds can walk into one and hand over information too.
+Self-hosting the model keeps the prompts on my own hardware. It does not cover what the tools send out.
+That is why Pi has a sandbox, placeholder credentials, and email or web but never both.
+Next: the risk we feel first, the token bill. -->
+
+---
+
 ## Every Turn Has a Token Bill
 
 ```text
