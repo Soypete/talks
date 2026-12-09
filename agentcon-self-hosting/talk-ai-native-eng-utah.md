@@ -197,7 +197,7 @@ important filter. The video is a Domesticating AI episode with Daniel Dowler of 
 memory. Reasoning depends on a model trained to think and an engine that exposes it. Tool calls
 depend on a model trained for structured output and an engine whose parser and chat template turn
 that output into real tool calls. The same weights can behave differently on two engines. This leads
-into the candy-store moment and then the second half of the infrastructure: the harness. -->
+into the second half of the infrastructure: the harness. -->
 ---
 
 ## Start With MoE or a Small Dense Model
@@ -217,28 +217,6 @@ offload, or making a small dense model extremely fast by keeping it entirely in 
 The large-model bet buys more capacity but accepts memory traffic and operational
 complexity. The small-model bet only works when the task and harness are constrained
 enough, but it gives the agent fast, cheap turns. The MoE and MTP terms are in the appendix if someone asks. -->
----
-
-
-<!-- _class: lead -->
-
-# “We Are Kids in a Candy Store”
-
-<div style="display:flex;gap:56px;align-items:center;justify-content:center">
-<div style="text-align:left;max-width:640px">
-
-> “We are kids in a candy store.”
->
-> — Chris Brousseau
-
-## [▶ Watch the short on YouTube](https://youtube.com/shorts/ljxaBcd5zx8)
-
-</div>
-<iframe width="260" height="462" src="https://www.youtube.com/embed/ljxaBcd5zx8" title="We are kids in a candy store" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen style="border:0;border-radius:10px"></iframe>
-</div>
-
-<!-- The clip is embedded, but venue wifi is the risk: if it does not load, use the link, or skip it
-and say the line. This is the emotional pivot: the old consumer constraint has changed. -->
 ---
 
 
@@ -773,6 +751,29 @@ so the run ends unfinished. Right (guardrails): identical until the end; one nud
 speed (running them together slowed each to about 72s). Seed 1002 of 10; all ten seeds
 showed the same pattern. If it fails, the chart on the previous slide is the
 fallback. Source: agentcon-self-hosting/demo/live_demo.py. -->
+
+---
+
+
+<!-- _class: lead -->
+
+# “We Are Kids in a Candy Store”
+
+<div style="display:flex;gap:56px;align-items:center;justify-content:center">
+<div style="text-align:left;max-width:640px">
+
+> “We are kids in a candy store.”
+>
+> — Chris Brousseau
+
+## [▶ Watch the short on YouTube](https://youtube.com/shorts/ljxaBcd5zx8)
+
+</div>
+<iframe width="260" height="462" src="https://www.youtube.com/embed/ljxaBcd5zx8" title="We are kids in a candy store" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen style="border:0;border-radius:10px"></iframe>
+</div>
+
+<!-- The clip is embedded, but venue wifi is the risk: if it does not load, use the link, or skip it
+and say the line. This is the emotional pivot: the old consumer constraint has changed. -->
 
 ---
 
