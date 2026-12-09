@@ -9,19 +9,25 @@ recorded timelines are replayed together at 1x. Nothing is sped up.
 Env: LLM_BASE_URL (default http://127.0.0.1:8081/v1), LLM_MODEL (default gpt-oss-20b).
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import shutil
 import sys
 import time
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 sys.path.insert(0, os.environ.get("AGENTWARE_SRC", os.path.expanduser("~/code/haikei/Agentware/python/src")))
 from live_view import DIM, RESET, render
 from take import PaneTake, Take, load_take, panes_at, save_take
-from workflow import Metrics, Mode, openai_chat, run_workflow
 
-TITLES = {Mode.BARE: "NO GUARDRAILS", Mode.GUARDED: "WITH GUARDRAILS"}
+# workflow needs Agentware, so only `record` imports it: `replay` must run on a laptop without it.
+if TYPE_CHECKING:
+    from workflow import Metrics, Mode
+
+TITLES = {"bare": "NO GUARDRAILS", "guarded": "WITH GUARDRAILS"}  # keyed by Mode.value
 
 
 def result_lines(m: Metrics) -> list[str]:
@@ -46,6 +52,8 @@ def load_scenario(name: str):
 
 
 def record_one(mode: Mode, args: argparse.Namespace) -> PaneTake:
+    from workflow import openai_chat, run_workflow
+
     started = time.monotonic()
     events: list[tuple[float, str]] = []
     chat = openai_chat(args.base_url, args.model, temperature=args.temperature, seed=args.seed, parallel_tool_calls=False)
@@ -53,13 +61,15 @@ def record_one(mode: Mode, args: argparse.Namespace) -> PaneTake:
         chat, mode, scenario=load_scenario(args.scenario), max_turns=args.max_turns,
         on_event=lambda line: events.append((round(time.monotonic() - started, 2), line)),
     )
-    return PaneTake(TITLES[mode], events, result_lines(m), m.turns, round(m.elapsed_s, 2))
+    return PaneTake(TITLES[mode.value], events, result_lines(m), m.turns, round(m.elapsed_s, 2))
 
 
 def cmd_record(args: argparse.Namespace) -> None:
+    from workflow import Mode
+
     panes = []
     for mode in (Mode.BARE, Mode.GUARDED):
-        print(f"recording {TITLES[mode]} ...", flush=True)
+        print(f"recording {TITLES[mode.value]} ...", flush=True)
         panes.append(record_one(mode, args))
         print(f"  {panes[-1].turns} turns, {panes[-1].duration:.0f}s: {panes[-1].result[-1]}", flush=True)
     meta = {"model": args.model, "scenario": args.scenario, "seed": args.seed, "temperature": args.temperature}
