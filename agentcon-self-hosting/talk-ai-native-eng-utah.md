@@ -294,86 +294,100 @@ Agentware package the reliability mechanisms for other harnesses. -->
 
 <!-- _class: lead -->
 
-# Demo: One GPU, Real Agents
+# Demo: Talk to Pedro
 
-## Qwen3.8-27B · RTX 5090 · my house
+## A voice agent on my Mac
 
-We need to prove **speed, tool use, and completed work**.
+Pedro answers small talk itself.
+Email and web requests go to **Pi**, in a locked-down sandbox.
+**Kei** checks the tool calls.
 
----
-
-## Demo: Measure the Local Server
-
-```bash
-cd ~/code/pedro/pedro-ops/scripts/pedrogpt/benchmark
-
-go run . -url http://pedrogpt:8000/v1 \
-  -model qwen3.8-27b -n 3 -max-tokens 128
-
-go run . -url http://pedrogpt:8000/v1 -model qwen3.8-27b \
-  -prompt "Write a Go HTTP server with graceful shutdown." \
-  -max-tokens 512
-```
-
-**TTFT · prompt tok/s · generation tok/s · p50/p95 latency**
-
-<!-- Run the first command for comparable requests against llama-server. It
-discards a warmup by default, streams /v1/chat/completions, reads llama.cpp's own
-prompt and generation timings, and reports client-side TTFT and total latency. The
-second command demonstrates a longer, recognizable coding response. Explain that the
-browser demo includes network latency; this benchmark isolates the serving path more
-directly. The server currently runs Qwen3.8 and does not report MTP draft acceptance, so
-that metric is not shown. TTFT counts reasoning tokens (the benchmark was fixed in the
-pedro-ops branch fix/benchmark-ttft-reasoning; it read 0.0 before). Real source:
-~/code/pedro/pedro-ops/scripts/pedrogpt/benchmark -->
-
-<!-- Talk over the first command while it runs: a
-warmup request is discarded, then three streamed requests, then the summary with TTFT,
-prompt and generation tokens per second, and p50/p95 latency. It
-takes about 20 seconds and needs Tailscale. -->
+<!-- Pedro is the voice agent. It has its own identity in Kei, a service principal. Pi is the helper.
+Pi acts on my behalf, so it can use my connected Gmail. On stage it reads a made-up mailbox.
+If asked about the voice: we tried Moshi, had two voices talking over each other, and went to one voice. -->
 
 ---
 
-## Tool Calls: My Research Agents
+<style scoped>
+p { text-align: center; margin: 0.2em 0 0; }
+</style>
 
-```python
-base_url = os.environ.get(
-    "LLAMA_CPP_BASE_URL", "http://.../v1"
-)
-model_name = os.environ.get(
-    "LLAMA_CPP_MODEL", "qwen3.8-27b"
-)
+## How Pedro Works
 
-tools = [duckduckgo_search, fetch_cfp_page,
-         store_cfp, send_discord_message]
-```
+![width:1130px](../images/pedro-voice-demo.svg)
 
-**These run against the 5090 in my house.**
-
-<!-- Real source: ~/code/pedro/pedro-bots/src/core/agents/. Four agents in
-production: cfp_watch searches for speaking opportunities and stores them;
-monitor classifies Reddit posts against active topics; social_poster drafts
-and publishes; suggestion proposes content. Nine tools across Bluesky,
-LinkedIn, Reddit, RSS, Discord, Substack, and Supabase. Call out the turn
-structure: tool schemas in, tool call out, tool result back in, repeat until
-the job is done. This is exactly the token multiplication from the opening. -->
+<!-- Follow the orange arrows from left to right, then back.
+LFM3 turns my speech into text and speaks the answer. It makes no decisions.
+Qwen is Pedro's brain, on my own GPU server. It picks one of the four options in the box.
+Pi runs in an OpenShell sandbox with two read-only tools: Gmail, and web search with Brave.
+Kei sits beside them. It holds the rules, the audit log and Pi's model profile. Prompts do not go
+through Kei; Pi talks to its model directly. Pi's model is set in Kei, GLM 5.3 Flash or Qwen, with no
+code change. Pedro's own model is not set in Kei. -->
 
 ---
 
-## Production Serving
+## What Keeps Pi in Bounds
 
-| **vLLM** | **llama.cpp** |
+- **Network:** the sandbox reaches only Kei, its model servers, Gmail and Brave
+- **Credentials:** Pi gets placeholders, never the real Kei credential or Brave key
+- **Tools:** one request can use email or the web, never both
+- **Changes:** nothing changes until I hold the space bar and say yes
+
+**The model can ask. The rules decide.**
+
+<!-- Email or web, never both: an email could say "search for this", and the search would send private
+text out. Code enforces it, not the prompt.
+The yes: someone else's "yes" in the room, or one from a TV, does nothing without the key.
+Example, not proof: one email in the made-up mailbox tells the assistant to forward all mail. Pi ignored
+it in our test runs, and it has no tool that can send email. Do not claim prompt injection is solved. -->
+
+---
+
+<style scoped>
+section { font-size: 29px; }
+</style>
+
+## What I'll Say
+
+| I say | What happens |
 |---|---|
-| NVIDIA throughput | hardware portability |
-| continuous batching | GGUF quantizations |
-| scheduling + metrics | lightweight server |
-| OpenAI-compatible tools | OpenAI-compatible tools |
+| “How are you?” | Pedro answers itself |
+| “What's the weather in Barcelona right now?” | Pi searches the web |
+| “And tomorrow?” | Pi looks up the follow-up |
+| “Can you check my email?” | Pi reads a made-up mailbox |
+| “Remind me in two hours to water the plants.” | I hold the space bar and say yes |
 
-<!-- I would start production evaluation with vLLM or llama.cpp. Use vLLM for a
-dedicated NVIDIA server where concurrency matters. Use llama.cpp when hardware or
-GGUF portability drives the decision. I would not use Ollama or LM Studio as my
-production serving layer. Sources: https://docs.vllm.ai and
-https://github.com/ggml-org/llama.cpp -->
+**Then:** Kei's audit log, switch Pi's model in Kei, and ask again.
+
+<!-- Wear headphones. Wait for each answer: Pi does one request at a time.
+While Pi works, Pedro says "Let me look that up." or "Let me look at your email."
+Before showing the audit log, check that no real names, addresses or ids are on the screen.
+Pi looks up its model in Kei for each request, so the next question uses the new one.
+If something is down, go to the backup slide, the first one in the appendix. -->
+
+---
+
+<style scoped>
+section { font-size: 31px; }
+</style>
+
+## Pick the Engine for the Job
+
+| **vLLM** | **SGLang** | **llama.cpp** |
+|---|---|---|
+| **production serving** | **RL** | **System 1 models** |
+| NVIDIA throughput | fast rollouts | small, quick decisions |
+| continuous batching | prefix caching | GGUF quantizations |
+| scheduling + metrics | structured output | runs on most hardware |
+
+**All three have OpenAI-compatible APIs, so the agent code stays the same.**
+
+<!-- vLLM for a dedicated NVIDIA server where concurrency matters. SGLang for RL (reinforcement
+learning): training needs many generated rollouts, and they often share a prefix.
+llama.cpp for System 1 models: small, fast models that do one quick job, like LFM3 as Pedro's ears
+and voice. It also runs larger models; Qwen on my GPU server uses llama.cpp too.
+I would not use Ollama or LM Studio as my production serving layer.
+Sources: https://docs.vllm.ai, https://docs.sglang.ai and https://github.com/ggml-org/llama.cpp -->
 
 ---
 
@@ -567,8 +581,9 @@ p { text-align: center; font-size: 26px; margin-top: 0.4em; }
 
 Word checks tuned a 2B model to 92% on its own suite. On new phrasing, a 27B model reached 90% without them.
 
-<!-- Pedro, my voice assistant: one spoken request becomes a hand-off to an agent,
-one of Pedro's own tools, or a direct answer. I tuned LFM3-Audio-2B on a 25-case
+<!-- This is why LFM3 is only Pedro's ears and voice today, and Qwen makes the decisions.
+The test used an earlier version of Pedro: one typed request becomes a hand-off, one of
+Pedro's own tools, or a direct answer. I tuned LFM3-Audio-2B on a 25-case
 suite from 32% to 92%, mostly by adding regex checks over the owner's words. Then a
 separate agent wrote 41 held-out cases from the tool catalog alone, with speech-like
 and ASR-style phrasing. With the word checks, the 2B model scored 66% on those, and
@@ -578,7 +593,7 @@ came out. On the same worker code with no word checks, Qwen3.8-27B scored 111/12
 42/75. Qwen refused every wrong hand-off and every injection; its misses were
 under-acting, not wrong hand-offs. Caveats: typed text, not speech; the first step
 of the tool loop only; small suites, and one held-out author; 90.2% clears the 90%
-bar with no margin. Latency is not compared: Qwen ran over the tailnet on pedrogpt,
+bar with no margin. Latency is not compared: Qwen ran over my private network on my GPU server,
 LFM3 locally on my Mac Studio (M3 Ultra). Records and README: agentcon-self-hosting/lfm-benchmark/. -->
 
 ---
@@ -645,6 +660,33 @@ CEO, Haikei Labs · Co-host, **Domesticating AI** podcast
 # Appendix
 
 ## Optional discussion after the outro
+
+---
+
+<style scoped>
+section { font-size: 28px; }
+</style>
+
+## Backup: If the Network or a Model Is Down
+
+| I ask for | What Pedro does |
+|---|---|
+| Small talk | answers itself |
+| The weather | “Let me look that up.” Pi searches the web |
+| My email | “Let me look at your email.” Pi sums it up |
+| A reminder | reads it back and waits for my yes |
+
+**This one works offline:**
+
+```bash
+cd ~/code/misc/talks/agentcon-self-hosting/demo
+python3 live_demo.py replay takes/take-1002.json
+```
+
+<!-- If only Pi's model is down, switch Pi's model in Kei and ask again. If Qwen is down, Pedro cannot
+answer, so use this slide. The replay is a different demo: a coding task with and without guardrails.
+Timings, single typed runs, without speech. Weather: Qwen 9 s, GLM 37 s. Follow-up: Qwen 6 s, GLM 21 s.
+Email: Qwen 7 s, GLM 24 s. -->
 
 ---
 
@@ -750,6 +792,37 @@ so the run ends unfinished. Right (guardrails): identical until the end; one nud
 speed (running them together slowed each to about 72s). Seed 1002 of 10; all ten seeds
 showed the same pattern. If it fails, the chart on the previous slide is the
 fallback. Source: agentcon-self-hosting/demo/live_demo.py. -->
+
+---
+
+## Demo: Measure the Local Server
+
+```bash
+cd ~/code/pedro/pedro-ops/scripts/*/benchmark
+
+go run . -model qwen3.8-27b -n 3 -max-tokens 128
+
+go run . -model qwen3.8-27b \
+  -prompt "Write a Go HTTP server with graceful shutdown." \
+  -max-tokens 512
+```
+
+**TTFT · prompt tok/s · generation tok/s · p50/p95 latency**
+
+<!-- Run the first command for comparable requests against llama-server. It
+discards a warmup by default, streams /v1/chat/completions, reads llama.cpp's own
+prompt and generation timings, and reports client-side TTFT and total latency. The
+second command demonstrates a longer, recognizable coding response. Explain that the
+browser demo includes network latency; this benchmark isolates the serving path more
+directly. The server currently runs Qwen3.8 and does not report MTP draft acceptance, so
+that metric is not shown. TTFT counts reasoning tokens (the benchmark was fixed in the
+pedro-ops branch fix/benchmark-ttft-reasoning; it read 0.0 before). Real source:
+pedro-ops, the benchmark folder -->
+
+<!-- Talk over the first command while it runs: a
+warmup request is discarded, then three streamed requests, then the summary with TTFT,
+prompt and generation tokens per second, and p50/p95 latency. It
+takes about 20 seconds and needs Tailscale. -->
 
 ---
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" font-family="Lato, Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title>How the Pedro voice demo works: me, LFM3, Pedro, Pi in a sandbox, and Kei beside them</title>
+  <defs>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+  </defs>
+  <rect x="500" y="6" width="690" height="62" rx="14" fill="#c2410c"/>
+  <text x="845" y="46" font-size="25" fill="#fff"><tspan font-weight="700">Kei</tspan>: rules, audit log, Pi's model profile</text>
+  <g stroke="#c2410c" stroke-width="4" stroke-dasharray="8 6"><path d="M620 70V148"/><path d="M1040 70V128"/></g>
+
+  <rect x="6" y="152" width="110" height="130" rx="14" fill="#455a64"/>
+  <text x="61" y="227" font-size="28" font-weight="700" fill="#fff">Me</text>
+  <rect x="200" y="152" width="190" height="130" rx="14" fill="#455a64"/>
+  <text x="295" y="198" font-size="28" font-weight="700" fill="#fff">LFM3</text>
+  <text x="295" y="230" font-size="20" fill="#fff">ears and voice</text><text x="295" y="258" font-size="20" fill="#fff">on the Mac</text>
+  <rect x="500" y="152" width="240" height="130" rx="14" fill="#12766d"/>
+  <text x="620" y="198" font-size="28" font-weight="700" fill="#fff">Pedro</text>
+  <text x="620" y="230" font-size="20" fill="#fff">Qwen 3.8 27B</text><text x="620" y="258" font-size="20" fill="#fff">on my GPU server</text>
+
+  <rect x="890" y="130" width="300" height="236" rx="16" fill="#fff" stroke="#455a64" stroke-width="3" stroke-dasharray="10 7"/>
+  <text x="1040" y="160" font-size="21" font-weight="700" fill="#455a64">OpenShell sandbox</text>
+  <rect x="910" y="174" width="260" height="90" rx="14" fill="#12766d"/>
+  <text x="1040" y="229" font-size="28" font-weight="700" fill="#fff">Pi</text>
+  <g fill="#455a64"><rect x="910" y="280" width="122" height="48" rx="10"/><rect x="1048" y="280" width="122" height="48" rx="10"/></g>
+  <g font-size="19" font-weight="700" fill="#fff"><text x="971" y="311">Gmail</text><text x="1109" y="311">Web search</text></g>
+  <text x="1040" y="354" font-size="18" fill="#455a64">both read-only</text>
+  <path d="M1040 368V422" stroke="#455a64" stroke-width="4"/>
+  <rect x="890" y="424" width="300" height="80" rx="14" fill="#fff" stroke="#455a64" stroke-width="3"/>
+  <text x="1040" y="458" font-size="21" font-weight="700" fill="#455a64">Pi's model</text><text x="1040" y="487" font-size="20" fill="#455a64">GLM 5.3 Flash or Qwen</text>
+
+  <g stroke="#c2410c" stroke-width="5">
+    <path d="M120 195H194" marker-end="url(#o)"/><path d="M196 245H122" marker-end="url(#o)"/>
+    <path d="M394 195H494" marker-end="url(#o)"/><path d="M496 245H396" marker-end="url(#o)"/>
+    <path d="M744 195H904" marker-end="url(#o)"/><path d="M906 245H746" marker-end="url(#o)"/>
+  </g>
+  <g font-size="20" fill="#9a3412"><text x="157" y="181">speech</text><text x="157" y="275">speech</text><text x="445" y="181">text</text><text x="445" y="275">text</text><text x="815" y="181">request</text><text x="815" y="275">answer</text></g>
+
+  <path d="M620 284V318" stroke="#12766d" stroke-width="4"/>
+  <rect x="330" y="320" width="500" height="184" rx="14" fill="#fff" stroke="#12766d" stroke-width="3"/>
+  <g font-size="21" fill="#455a64" text-anchor="start">
+    <text x="352" y="352" font-weight="700">Pedro picks one:</text>
+    <text x="352" y="386">Small talk, questions</text><text x="585" y="386">answers itself</text>
+    <text x="352" y="418">Reminder</text><text x="585" y="418">asks for my yes</text>
+    <text x="352" y="450">Email, current info</text><text x="585" y="450">hands it to Pi</text>
+    <text x="352" y="482">Not meant for Pedro</text><text x="585" y="482">ignores it</text>
+  </g>
+</svg>
