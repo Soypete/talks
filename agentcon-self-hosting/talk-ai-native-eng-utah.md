@@ -196,8 +196,8 @@ important filter. The video is a Domesticating AI episode with Daniel Dowler of 
 <!-- Three things we enable on top of the hardware. Inference speed depends on the engine and the
 memory. Reasoning depends on a model trained to think and an engine that exposes it. Tool calls
 depend on a model trained for structured output and an engine whose parser and chat template turn
-that output into real tool calls. The same weights can behave differently on two engines. This leads
-into the second half of the infrastructure: the harness. -->
+that output into real tool calls. The same weights can behave differently on two engines. The next
+slide shows how the pieces fit together. -->
 ---
 
 ## Start With MoE or a Small Dense Model
@@ -219,24 +219,23 @@ complexity. The small-model bet only works when the task and harness are constra
 enough, but it gives the agent fast, cheap turns. The MoE and MTP terms are in the appendix if someone asks. -->
 ---
 
+<style scoped>
+p { text-align: center; margin: 0.3em 0 0; }
+</style>
 
-<!-- _class: lead -->
+## From the User to the Model and Back
 
-# The Second Half of the Infrastructure: the Harness
+![width:1120px](../images/agent-stack-loop.svg)
 
-The harness controls:
+<!-- Walk it left to right, then follow the orange arrows. The user talks to the agent. The agent
+is the harness plus its tools. The inference engine loads the model and serves it.
+The loop: the harness sends the context and the tool list, the model picks the next action, the
+harness runs that tool, and the result goes back into the context. Repeat until the model answers.
+The model only proposes a tool call. The harness decides whether to run it.
+Reasoning and tool calls are marked with tags in the chat template, which the engine parses.
+On small models, making this loop reliable is the work. The appendix has Forge and the guardrails
+chart if people ask. -->
 
-**whether we reason · whether we call tools · what we can call**
-
-We do it with **tags** in the chat template: thinking tags and tool-call tags.
-
-**On small models, reliability is the work. That is where Forge comes in.**
-
-<!-- The first half of the infrastructure is the model server. The second half is the harness that
-drives it. Through the chat template and its tags (for example Qwen's think and tool_call tags) the
-harness turns reasoning on or off, decides whether the model may call tools at all, and chooses which
-tools are visible. Building harnesses for agents on small models means reliability becomes the main
-problem, which is what Forge addresses. -->
 ---
 
 ## What Does “Reasoning” Mean Here?
@@ -290,58 +289,6 @@ state, context assembly, validation, execution, retry policy, stopping condition
 and observability. This is why a smaller model can succeed: more of the job is made
 deterministic outside inference. Pedro CLI is my hand-rolled example; Forge and Pedro
 Agentware package the reliability mechanisms for other harnesses. -->
-
----
-
-## Forge: Reliability Outside the Model
-
-Antoine Zambelli's Forge adds:
-
-1. **response validation**
-2. **rescue parsing**
-3. **corrective retry nudges**
-4. **optional workflow enforcement**
-5. **context compaction**
-
-**The model proposes the next action; the harness makes the loop survivable.**
-
-<!-- Forge is a reliability layer for self-hosted tool calling, not another agent
-or planner. It preserves model-native tool calls, catches unknown or malformed calls,
-rescues structured calls emitted in fences/XML/vendor formats, and feeds actionable
-errors back to the model. Sources:
-Repo: https://github.com/antoinezambelli/forge
-CAIS 2026 demo/paper: https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/
-Author discussion and results context: https://news.ycombinator.com/item?id=48192383 -->
-
----
-
-## Why Forge Does “Crazy” Stuff
-
-```text
-wrong format
-    ↓
-rescue the call ──or── explain the error and retry
-    ↓
-continue the same job with compacted context
-```
-
-- rescue avoids paying for another inference
-- precise nudges prevent blind retries
-- step enforcement stops repeated or premature actions
-- compaction stops every turn from carrying the whole past
-
-**Reliability guardrails are token controls.**
-
-<!-- Connect each mechanism to the bill. Rescue parsing converts already-paid-for
-output into a usable call. A corrective retry is more expensive than rescue but much
-cheaper than restarting without guidance. Step enforcement prevents loops. Compaction
-reduces the repeated input cost on every remaining turn. Forge reports taking an 8B
-local model from single digits to 84% across its 26-scenario v0.7.0 evaluation suite;
-use the paper for the methodology and ablations: Zambelli, “Forge: Closing the Agentic
-Reliability Gap Between Self-Hosted and Frontier Language Models,”
-https://doi.org/10.1145/3786335.3813193. Additional sources:
-https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/
-https://news.ycombinator.com/item?id=48192383 -->
 
 ---
 
@@ -698,6 +645,58 @@ CEO, Haikei Labs · Co-host, **Domesticating AI** podcast
 # Appendix
 
 ## Optional discussion after the outro
+
+---
+
+## Forge: Reliability Outside the Model
+
+Antoine Zambelli's Forge adds:
+
+1. **response validation**
+2. **rescue parsing**
+3. **corrective retry nudges**
+4. **optional workflow enforcement**
+5. **context compaction**
+
+**The model proposes the next action; the harness makes the loop survivable.**
+
+<!-- Forge is a reliability layer for self-hosted tool calling, not another agent
+or planner. It preserves model-native tool calls, catches unknown or malformed calls,
+rescues structured calls emitted in fences/XML/vendor formats, and feeds actionable
+errors back to the model. Sources:
+Repo: https://github.com/antoinezambelli/forge
+CAIS 2026 demo/paper: https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/
+Author discussion and results context: https://news.ycombinator.com/item?id=48192383 -->
+
+---
+
+## Why Forge Does “Crazy” Stuff
+
+```text
+wrong format
+    ↓
+rescue the call ──or── explain the error and retry
+    ↓
+continue the same job with compacted context
+```
+
+- rescue avoids paying for another inference
+- precise nudges prevent blind retries
+- step enforcement stops repeated or premature actions
+- compaction stops every turn from carrying the whole past
+
+**Reliability guardrails are token controls.**
+
+<!-- Connect each mechanism to the bill. Rescue parsing converts already-paid-for
+output into a usable call. A corrective retry is more expensive than rescue but much
+cheaper than restarting without guidance. Step enforcement prevents loops. Compaction
+reduces the repeated input cost on every remaining turn. Forge reports taking an 8B
+local model from single digits to 84% across its 26-scenario v0.7.0 evaluation suite;
+use the paper for the methodology and ablations: Zambelli, “Forge: Closing the Agentic
+Reliability Gap Between Self-Hosted and Frontier Language Models,”
+https://doi.org/10.1145/3786335.3813193. Additional sources:
+https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/
+https://news.ycombinator.com/item?id=48192383 -->
 
 ---
 
