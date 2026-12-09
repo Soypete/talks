@@ -337,59 +337,6 @@ Author discussion and results context: https://news.ycombinator.com/item?id=4819
 
 ---
 
-<style scoped>
-section { font-size: 28px; } p { margin: 0.3em 0; }
-</style>
-
-## Guardrails Change Completion Rates
-
-![width:1140px](demo/out/ladder-three.png)
-
-Light bars: the code was right, but the run never called `done`. **Guardrails helped the 20B finish. They could not rescue the 2B.**
-
-Forge's original 8B results: [CAIS 2026 demo and paper](https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/)
-
-<!-- Read the chart as completion, not intelligence. Left: Qwen3.8-27B on the 5090 finishes
-every task with or without guardrails (4-5 runs per bar). Middle: gpt-oss-20B on a laptop
-(10 runs per bar). On the three fix-the-failing-tests rungs (1, 2 and 3 bugs) the 20B fixed
-the code in 100% of bare runs, but only 20%, 40% and 0% of them finished by calling done;
-it stopped with a plain-text reply. With guardrails one nudge ("respond with a tool call")
-got it to finish 10 of 10 on each rung, at about one extra turn. The 4-bug rung (80% vs
-90%) and the access-provisioning task (100% vs 100%) show no real gap, so do not claim a
-steady slope. These guardrails fixed "never signals completion", not wrong code. Zambelli's
-compounding argument still explains why it matters: 90% per-step accuracy across five
-required steps gives roughly a 41% chance of at least one failure, 1 - 0.9^5 ≈ 0.41.
-Right: LFM3-Audio-2B on a laptop (10 runs per bar) completed 0 of 50 runs bare and 0 of 50
-with guardrails. On the bug tasks it hit the 30-turn limit every time and never fixed the code.
-The access task text leaves out one detail its checker needs (the connector kind), so do not
-lean on that LFM3 bar. Guardrails help a model that can do the work finish it.
-Runs, code and the replay are in agentcon-self-hosting/demo. -->
-
----
-
-## Demo: Bare vs. Guardrails
-
-```bash
-cd ~/code/misc/talks/agentcon-self-hosting/demo
-
-python3 live_demo.py replay takes/take-1002.json
-```
-
-Same task, same model: gpt-oss-20B on a laptop, fix three bugs.
-
-A replay of two real runs, recorded separately and shown together at real speed.
-
-<!-- Run the replay and talk over it. It takes about 35 seconds and needs no model or
-network. Make the terminal wide (about 140x34). Left (no guardrails): the model fixes
-all three bugs, re-runs the tests green, then answers in plain text and never calls done,
-so the run ends unfinished. Right (guardrails): identical until the end; one nudge
-("respond with a tool call") and it calls done. Both runs are real, recorded alone at true
-speed (running them together slowed each to about 72s). Seed 1002 of 10; all ten seeds
-showed the same pattern. If it fails, the chart on the previous slide is the
-fallback. Source: agentcon-self-hosting/demo/live_demo.py. -->
-
----
-
 ## Why Forge Does “Crazy” Stuff
 
 ```text
@@ -624,7 +571,7 @@ section { font-size: 27px; } p { margin: 0.4em 0; }
 
 ## Choosing the Model Is an Eval Problem
 
-The same method as the guardrails graph: fixed task, repeats, score the outcome.
+The method: fixed task, repeats, score the outcome.
 
 ```bash
 python3 -m evals.main --suite ../evals/suites \
@@ -773,6 +720,59 @@ CEO, Haikei Labs · Co-host, **Domesticating AI** podcast
 # Appendix
 
 ## Optional discussion after the outro
+
+---
+
+<style scoped>
+section { font-size: 28px; } p { margin: 0.3em 0; }
+</style>
+
+## Guardrails Change Completion Rates
+
+![width:1140px](demo/out/ladder-three.png)
+
+Light bars: the code was right, but the run never called `done`. **Guardrails helped the 20B finish. They could not rescue the 2B.**
+
+Forge's original 8B results: [CAIS 2026 demo and paper](https://www.caisconf.org/program/2026/demos/forge-agentic-reliability/)
+
+<!-- Read the chart as completion, not intelligence. Left: Qwen3.8-27B on the 5090 finishes
+every task with or without guardrails (4-5 runs per bar). Middle: gpt-oss-20B on a laptop
+(10 runs per bar). On the three fix-the-failing-tests rungs (1, 2 and 3 bugs) the 20B fixed
+the code in 100% of bare runs, but only 20%, 40% and 0% of them finished by calling done;
+it stopped with a plain-text reply. With guardrails one nudge ("respond with a tool call")
+got it to finish 10 of 10 on each rung, at about one extra turn. The 4-bug rung (80% vs
+90%) and the access-provisioning task (100% vs 100%) show no real gap, so do not claim a
+steady slope. These guardrails fixed "never signals completion", not wrong code. Zambelli's
+compounding argument still explains why it matters: 90% per-step accuracy across five
+required steps gives roughly a 41% chance of at least one failure, 1 - 0.9^5 ≈ 0.41.
+Right: LFM3-Audio-2B on a laptop (10 runs per bar) completed 0 of 50 runs bare and 0 of 50
+with guardrails. On the bug tasks it hit the 30-turn limit every time and never fixed the code.
+The access task text leaves out one detail its checker needs (the connector kind), so do not
+lean on that LFM3 bar. Guardrails help a model that can do the work finish it.
+Runs, code and the replay are in agentcon-self-hosting/demo. -->
+
+---
+
+## Demo: Bare vs. Guardrails
+
+```bash
+cd ~/code/misc/talks/agentcon-self-hosting/demo
+
+python3 live_demo.py replay takes/take-1002.json
+```
+
+Same task, same model: gpt-oss-20B on a laptop, fix three bugs.
+
+A replay of two real runs, recorded separately and shown together at real speed.
+
+<!-- Run the replay and talk over it. It takes about 35 seconds and needs no model or
+network. Make the terminal wide (about 140x34). Left (no guardrails): the model fixes
+all three bugs, re-runs the tests green, then answers in plain text and never calls done,
+so the run ends unfinished. Right (guardrails): identical until the end; one nudge
+("respond with a tool call") and it calls done. Both runs are real, recorded alone at true
+speed (running them together slowed each to about 72s). Seed 1002 of 10; all ten seeds
+showed the same pattern. If it fails, the chart on the previous slide is the
+fallback. Source: agentcon-self-hosting/demo/live_demo.py. -->
 
 ---
 
