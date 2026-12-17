@@ -1,4 +1,4 @@
-# AI May Be a Black Box, but Your Agent Doesn’t Have to Be
+# The AI may be a black box but your agent doesn't have to be
 
 **Event:** [AI Council 2027](https://www.aicouncil.com/apply-to-speak), San Francisco, March 23–24  
 **Proposed track:** AI Engineering  
