@@ -66,7 +66,7 @@ The originally requested talk didn't appear in the talk repo as a complete voice
 - [Sovereignty Posture — Definition and Worked Examples](https://app.notion.com/p/422158a721a18188a371fcc9f8e43cc9): workload-specific required control, accepted dependencies, observable tests, findings of **demonstrated / unmet / unknown**. Has a hypothetical PR example.
 - [Category Vocabulary](https://app.notion.com/p/41c158a721a181e1838adfce4107d958) is explicitly **working, not fully approved**; use definitions only where compatible with manifesto and posture, not as public copy.
 - [Category POV](https://app.notion.com/p/41d158a721a181b5a43bc460a76492f1) and [website working brief](https://app.notion.com/p/41e158a721a181a3a3b9fb5a099a33f5): provider portability and builder independence, no self-host-everything claim.
-- Legacy "Sovereign Context Layer" descriptions and older "Haikai Labs" spellings in talks repo are **not current brand copy**. Do not propagate them into submitted bio.
+- Legacy "Sovereign Context Layer" descriptions and older "Haikei Labs" spellings in talks repo are **not current brand copy**. Do not propagate them into submitted bio.
 - Sovereignty is introduced through developer decisions, not corporate category jargon. Replacing infrastructure without rebuilding the business is a useful test, **not an absolute promise**.
 
 ## Proposed selection
@@ -82,7 +82,7 @@ The originally requested talk didn't appear in the talk repo as a complete voice
 
 ## Final review checklist before December 8 at 3:59 p.m. MT
 - [ ] Confirm exact Sessionize topic selectors; topic names are from the public suggested list, not authenticated form fields.
-- [ ] Confirm concise speaker bio and current company spelling: **Haikei Labs**. Existing older bios incorrectly say "Haikai" and older category terms.
+- [ ] Confirm concise speaker bio and current company spelling: **Haikei Labs**. Existing older bios incorrectly say "Haikei" and older category terms.
 - [ ] Upload high-resolution profile photo (not accessed or modified).
 - [ ] For review talk, validate primary incident source and demo claims; may omit statistic.
 - [ ] For voice talk, disclose TTS/full pipeline work as planned—not shipped.
