@@ -19,7 +19,7 @@ AgenticCon
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building AI systems since 2022
 
@@ -383,7 +383,7 @@ If any answer is no, you may not have a model problem.
 **Agents Need Context, Not Permissions**
 
 Miriah Peterson · @Soypete
-Haikai Labs
+Haikei Labs
 
 ---
 
@@ -397,4 +397,4 @@ Yao et al. — *ReAct*
 Kuhn et al. — *CLAM*
 Kalai et al. — *Why Language Models Hallucinate*
 
-**The Context Engineering Manifesto** — Haikai Labs
+**The Context Engineering Manifesto** — Haikei Labs

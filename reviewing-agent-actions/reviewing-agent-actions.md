@@ -181,4 +181,4 @@ the queue.
 - Hugging Face — *Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident*
 - NIST SP 800-162 — *Attribute Considerations for Access Control Systems*
 - [Agentware](https://github.com/HaikeiLabs/Agentware) — policy enforcement and audit middleware
-- *The Context Engineering Manifesto* — Haikai Labs
+- *The Context Engineering Manifesto* — Haikei Labs
