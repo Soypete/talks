@@ -5,7 +5,7 @@
 
 ## Abstract
 
-“Software factory” has a lot of definitions. Some people mean a way for non-developers to ship software. Some mean a bug goes in one end and a fix comes out the other with nobody in between. We’re not there. I mean something that accelerates and automates the software development lifecycle for the developer running it. I needed to enable myself, so I built one, and I run it from a single Mac Studio.
+“Software factory” has a lot of definitions. Some people mean a way for non-developers to ship software. Some mean a bug goes in one end and a fix comes out the other with nobody in between. We’re not there. I mean something that accelerates and automates the software development lifecycle for the developer running it. I needed to enable myself, so I built one, and I run all of it from one Mac Studio with 96 GB of memory.
 
 I don’t much care about cost per PR. I care about scalable code production, and starting more agents turned out to be the easy part. Work has to move from one agent to the next. It has to survive context compaction. It has to stay coordinated across models, orchestrators, and tasks. And everybody involved has to agree on what “done” means.
 
@@ -24,11 +24,11 @@ It’s human-driven in design and hands-off in everything else. I set the direct
 
 ## Short version
 
-A software factory doesn’t have to mean non-developers shipping apps or a bug that fixes itself. Mine accelerates and automates the SDLC for one developer, and I run it from a single Mac Studio with a mix of models and orchestrators. I’ll show the part that makes it scale: a shared wiki where agents leave typed handoffs, decisions, blockers, and contract changes, so work survives compaction, moves between models, and has a clear definition of done. The design stays human-driven. Everything else is as hands-off as I can make it.
+A software factory doesn’t have to mean non-developers shipping apps or a bug that fixes itself. Mine accelerates and automates the SDLC for one developer, and I run it from one 96 GB Mac Studio with a mix of models and orchestrators. I’ll show the part that makes it scale: a shared wiki where agents leave typed handoffs, decisions, blockers, and contract changes, so work survives compaction, moves between models, and has a clear definition of done. The design stays human-driven. Everything else is as hands-off as I can make it.
 
 ## Preparation (not part of the submitted abstract)
 
-- **“Single computer” wording:** the agents, worktrees, orchestrators, and wiki run on the Mac Studio. The models don’t all run there: some are hosted, and the self-hosted ones run on separate GPU machines. Say so on stage. The abstract says “run it from,” not “every model runs on.”
+- **“Single computer” wording:** every agent, worktree, and orchestrator, plus the wiki, runs on one Mac Studio (M3 Ultra, 96 GB). The models don’t all run there: some are hosted, and the self-hosted ones run on separate GPU machines. Say so on stage. The abstract says “run it from,” not “every model runs on.”
 - **Evidence for the two stories:** find the stream clip and wiki handoffs for the Codex usage-limit story, and the pull request for the DeepSeek and Claude review, before presenting them. Use a public repo for any live demo and record a backup.
 - **Show a miss too:** the wiki records what an agent believed and when. That doesn’t make it true, so workers still check the code, the PR, and CI.
 - **Don’t claim** fewer merge conflicts, a measured speedup, or lower cost. None has been measured. “19x” in the write-up is a joke, and the write-up says so.
