@@ -121,7 +121,7 @@ happen and the log has nothing. -->
 | Proactive: limits what can happen | Reactive: shows what did happen |
 |---|---|
 | permissions it never gets | action log |
-| a check before every action | a card I can read and undo |
+| a check before every action | a card in my review channel, with an Undo button |
 | limits in code | Discord's own audit log |
 
 **You need both. One limits what you have to trust. The other shows it was deserved.**
@@ -133,18 +133,19 @@ there if I go and look. -->
 
 ## How Far Would You Trust This One?
 
-It's a Discord moderation agent. It scores a message, and it can **act before I see it**:
+It's a Discord moderation agent called **clef-moderator**. It scores a message, and it can **act before I see it**:
 
 - **warn**: reply in the channel, with a link to the rules
 - **time out**: a temporary ban, one hour by default
 
 Then it sends me a card, and I can **undo** it. When it's wrong, it's wrong for a real person first.
 
-<p class="src">An open draft pull request. Tested offline with synthetic messages. It has never run on a live server.</p>
+<p class="src">Draft pull request iam_pedro #119, commit fba7da6. Tested offline with synthetic messages. It has never run on a live server.</p>
 
 <!-- [6:00, 1.5 min] Say it plainly: nobody approves these actions. I come in afterwards. That is a different job from approving, and
 we'll compare the two near the end.
-Code: https://github.com/Soypete/iam_pedro/pull/119 at commit fba7da6. Everything you'll see comes from running that code
+Code: https://github.com/Soypete/iam_pedro/pull/119 at commit
+fba7da6ab7aadaec04db8571b24b11585fa904ed. Everything you'll see comes from running that code
 offline, with recorded model scores and stand-ins for Discord and the policy service. Script: evidence/moderator_trace.py. -->
 
 ---
@@ -156,11 +157,14 @@ offline, with recorded model scores and stand-ins for Discord and the policy ser
 
 > FREE NITRO!! claim at disc0rd-gift.example/claim before it expires
 
+The **pre-filter** is plain code: it skips bots, very short messages, and channels I don't watch or haven't put a notice in.
+
 Five minutes later the sender is timed out for an hour, and the log says `done`.
 
 **It says it's done. Would you trust it?**
 
 <!-- [7:30, 1 min] Synthetic message sc-01, "posted" at 12:00, scored at 12:05. The clock is set by my script.
+Pre-filter: bot/intake.py, check(). It also skips webhooks and other servers. It doesn't look for bad words.
 At each step the green box says what builds trust and the orange box says where it's missing. Point at the order of
 "Discord call" and "action log". It matters later. -->
 
@@ -208,6 +212,8 @@ code, on top: https://docs.discord.com/developers/resources/guild
 
 ## The AI Call
 
+The model is **Clef**, an open decision model.
+
 ```text
 sent      Channel topic: local LLMs: running models with llama.cpp, ...
           Message: FREE NITRO!! claim at disc0rd-gift.example/claim ...
@@ -230,9 +236,9 @@ The scored table has message id, channel, two times, route and scores. No versio
 
 ## The Thinking: There Isn't Any Here
 
-This model returns a probability for each answer. It writes **no reasoning**.
+Clef returns a probability for each answer. It writes **no reasoning**.
 
-Many agents do. In one study, models that used a hint **admitted it** only:
+Many agents do. In one study, models were slipped a hint. When they used it, their reasoning **mentioned the hint** only:
 
 | Claude 3.7 Sonnet | DeepSeek R1 |
 |---|---|
@@ -240,12 +246,12 @@ Many agents do. In one study, models that used a hint **admitted it** only:
 
 **Reasoning is one more thing the agent tells you. Don't rest your trust on it.**
 
-<p class="src">Anthropic, 2025: anthropic.com/research/reasoning-models-dont-say-think. Averages across hint types.</p>
+<p class="src">Anthropic, 2025: anthropic.com/research/reasoning-models-dont-say-think. Two older models, one kind of test. Not a general honesty rate.</p>
 
-<!-- [12:15, 1.25 min] The model is Clef, an open decision model. Its model card says there is no free-form text generation.
+<!-- [12:15, 1.25 min] Clef's model card says there is no free-form text generation.
 Source: https://www.anthropic.com/research/reasoning-models-dont-say-think
-The study gave models a hint with the question, then checked whether the reasoning admitted using it. Older models, one
-kind of test, so don't quote the numbers as a general honesty rate. Keep reasoning for debugging, not as evidence. -->
+The study gave models a hint with the question, then checked whether the reasoning mentioned it in the cases where the
+model really used it. The numbers are averages across hint types. Don't quote them as a general honesty rate. Keep reasoning for debugging, not as evidence. -->
 
 ---
 
@@ -305,11 +311,14 @@ audit log reason               clef-moderator flag 1: spam likely (0.96)
 <div class="built"><b>Trust built:</b> it gives Discord the reason and the flag number, for a log my bot can't edit.</div>
 <div class="gap"><b>Trust missing:</b> Discord replies with the updated member. The bot never reads it.</div>
 
+**A warning leaves less.** It's an ordinary message, so it gets no entry in Discord's audit log.
+
 <!-- [16:15, 1.25 min] actions/discord_rest.py:40. "done" in my log means Discord didn't return an error. The reply is the member object,
 which has the timeout's end time in it, so a real check is one line away.
 Modify Guild Member supports X-Audit-Log-Reason and returns the member: https://docs.discord.com/developers/resources/guild
 Entries are stored for 45 days: https://docs.discord.com/developers/resources/audit-log
-A warning is an ordinary message, and the audit log has no event type for those. -->
+For a warning, the bot's own row keeps the id of the message it sent. Discord's list of audit log events has deleted and
+pinned messages, but none for a message being sent. So for a warning the outside evidence is the message itself. -->
 
 ---
 
@@ -327,7 +336,7 @@ A warning is an ordinary message, and the audit log has no event type for those.
 12:20  clear_timeout   done   actor=me
 ```
 
-<div class="built"><b>Trust built:</b> only I can undo, and the log links both rows.</div>
+<div class="built"><b>Trust built:</b> only I can undo. <code>undone_by=2</code> means log row 2 undid row 1.</div>
 <div class="gap"><b>Trust missing:</b> undo is not approval. They already lost 15 minutes.</div>
 
 <!-- [17:30, 1.5 min] review/cards.py:118 and actions/executor.py:88. Card drawn from the data the code builds, not a screenshot; some
@@ -347,9 +356,11 @@ and reversible, and only if the card tells me the truth. Hold that thought. -->
 <tr><td>12:20</td><td>Undone</td><td>Second row, who clicked</td><td>I reversed it</td><td>That it was wrong</td><td>Me: I decided</td></tr>
 </table>
 
-**A good trail. Now let's test it.**
+**But “me” is a claim too.** The bot keeps no record of who turned actions on, when, or with which limits.
 
-<!-- [19:00, 0.75 min] Read one row across. Accountable is never the model. This is a better log than most agents have. -->
+<!-- [19:00, 0.75 min] Read one row across. Accountable is never the model. Then turn it on me: the setting is one line
+in a config file, and nothing the bot stores says who changed it or what the limits were that day. Still, it's a good
+trail. Now let's test it. -->
 
 ---
 
@@ -397,14 +408,14 @@ flags              flag 1   scored_at=12:05   spam 0.96 likely
 actions            0 rows
 ```
 
-The reason I sent Discord names **flag 1**. Flag 1 leads to the message, the scores and the time.
+The reason the bot sent names **flag 1**. Flag 1 leads to the message, the scores and the time.
 
-<div class="built"><b>Trust built:</b> Discord's audit log keeps that reason where my bot can't edit it.</div>
+<div class="built"><b>Trust built:</b> the bot sends its reason along with the timeout, for a log it can't edit.</div>
 
-<p class="src">Offline run: this is what the bot sent to a stand-in for Discord.</p>
+<p class="src">Offline run. A stand-in for Discord received this. I haven't seen a real audit log entry.</p>
 
 <!-- [22:00, 1.5 min] The first line is what the bot sent to the stand-in for Discord. On a real server the reason goes in Discord's audit
-log, which names the app that made the change. I haven't seen a real entry, because this has never run live.
+log, which names the app that made the change. It has never run live, so say that out loud.
 The policy service was asked too, so it's a second outside witness.
 Two limits: the audit log keeps entries for 45 days, and the bot never reads it. I have to think of looking. -->
 
@@ -424,11 +435,8 @@ return record(action, "done", now, authz, ...)     #           it's written down
 
 <div class="gap"><b>Trust missing:</b> there's a moment when the bot has acted and nothing of mine knows it.</div>
 
-**Fix:** write “about to” first, then the result.
-
 <!-- [23:30, 2 min] actions/executor.py:139 and :146, shortened. Not the AI's fault: the score was right and the rule was right.
-Write the intent row before the call. After a crash, an intent with no result means "go and ask Discord", not "nothing
-happened". Any agent that calls a tool and then logs it has this gap. Check the order in yours. -->
+Any agent that calls a tool and then logs it has this gap. Check the order in yours. -->
 
 ---
 
@@ -436,13 +444,15 @@ happened". Any agent that calls a tool and then logs it has this gap. Check the 
 
 ## What Happens Next Depends on the Clock
 
-| The log write failed, and | The bot |
+| It acted, and then | What the bot does next |
 |---|---|
-| it's back within 15 minutes | **acts again**: a second warning, or a longer timeout |
-| it's back later | says **“No action has been taken”** |
-| it never crashed: the database was locked | **stops moderating**, and still looks connected |
+| it crashed, and is back within 15 minutes | **acts again**: a second warning, or a longer timeout |
+| it crashed, and is back later | says **“No action has been taken”** |
+| it didn't crash, but the log was locked | **stops moderating**, and still looks connected |
 
 “One try per flag” was true only while the log was.
+
+**Fix:** write “about to” first, then the result.
 
 <p class="src">Offline runs with forced failures. “Looks connected” is the value the health check reads.</p>
 
@@ -450,6 +460,8 @@ happened". Any agent that calls a tool and then logs it has this gap. Check the 
 after that plan_action says too late, and the card falls back to its default footer (review/cards.py:21).
 Third row: if the write raises "database is locked", the background loop isn't expecting that error and ends
 (gateway.py, _background). No more scoring or cards. /healthz only checks the Discord connection.
+The fix: write the intent row before the call. After a crash, an intent with no result means "go and ask Discord", not
+"nothing happened". The third row also needs the loop to survive a failed write.
 The lesson: your guardrails read your log. When the log is wrong, so are they. -->
 
 ---
@@ -509,12 +521,14 @@ error counter   3
 ```
 
 <div class="built"><b>Trust built:</b> this version counts scoring errors where my monitoring can see them.</div>
-<div class="gap"><b>Trust missing:</b> the report I'd actually read says nothing. Skipped messages leave no trace at all.</div>
+<div class="gap"><b>Trust missing:</b> the report I'd actually read says nothing.</div>
+
+**`dropped 0` is a bug.** The message was dropped, and the bot counted it as `failed`.
 
 <!-- [30:15, 1.5 min] Made-up connection failure. scorer.py:182 drops the message but returns "failed", so the console says dropped 0.
 care/drift.py:31 leaves out the "error" route. The metric clef_score_errors_total is new in this version, and it resets
 on restart. Messages the pre-filter skips are logged at debug level only (bot/intake.py:132), and the bot runs at info.
-"No row" can mean: skipped, still waiting, or never arrived. -->
+Skipped messages leave no row at all. "No row" can mean: skipped, still waiting, or never arrived. -->
 
 ---
 
@@ -522,15 +536,15 @@ on restart. Messages the pre-filter skips are logged at debug level only (bot/in
 
 ## The Purge Says It's Done. Is It?
 
+The **purge** is a daily job. It deletes message text 30 days after I decide.
+
 ```text
 deleted text of 1 flag(s), expired 0 job(s)
 
 flags   text=null   decision=approve
 ```
 
-In the database, that's true.
-
-<div class="gap"><b>Trust missing:</b> the purge never touches Discord. The card in my review channel <b>still shows the message</b>.</div>
+<div class="gap"><b>Trust missing:</b> true in the database only. The card in my review channel <b>still shows the message</b>.</div>
 
 The notice to members says the text is deleted.
 
@@ -562,9 +576,9 @@ remember. It doesn't help you check up on me. -->
 
 <table class="l2">
 <tr><th></th><th>A person approves each action</th><th>It acts, a person can undo</th></tr>
-<tr><td>Before</td><td>who set the rules</td><td>who granted the power and the limits</td></tr>
-<tr><td>At the decision</td><td>the person who approved it</td><td>a rule, under someone's authority</td></tr>
-<tr><td>After</td><td>the person who acted</td><td>whoever gets the card and can undo</td></tr>
+<tr><td>Before it acts</td><td>who set the rules</td><td>who granted the power and the limits</td></tr>
+<tr><td>When it decides</td><td>the person who approved it</td><td>whoever set the rule it applied</td></tr>
+<tr><td>After it acts</td><td>the person who acted</td><td>whoever gets the card and can undo</td></tr>
 <tr><td>Weak spot</td><td>clicking without reading</td><td>the harm comes first</td></tr>
 <tr><td>Needs</td><td>enough on screen to decide</td><td>a card that's always true</td></tr>
 </table>
@@ -606,6 +620,7 @@ https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ -->
 4. Report every drop and skip, with the reason
 5. Clear the card when the text is purged
 6. Copy the log somewhere I can't edit
+7. Record when actions were turned on, by whom, with which limits
 
 **Until then, it can send me cards. It doesn't get to act. None of this needs a better model.**
 
@@ -624,7 +639,7 @@ Pick **one** thing it got wrong, or should have done and didn't.
 - Check the result in the system it touched
 - Stop it halfway through an action. What does it say next?
 - Count what it skipped, dropped or refused
-- Name who was accountable
+- Name who was accountable, and the record that says so
 - Write down where the trail goes cold. **That's as far as you can trust it.**
 
 <!-- [37:15, 0.75 min] Leave this up for photos. Do it before you need it. The first line you can't answer is where to start. -->
