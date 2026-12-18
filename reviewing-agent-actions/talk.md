@@ -73,22 +73,25 @@ AI Software Factory Summit · February 2027
 
 <p class="huge">17,600</p>
 
-## Actions recovered from one autonomous agent
+## Actions recovered from one AI attacker
 
-Hugging Face intrusion · July 9 to 13, 2026
+Hugging Face break-in · July 9 to 13, 2026
+
+**It wasn't a coworker's agent.** I'm using it for the volume.
 
 <!-- [1:00, 1.5 min] Start with the number and wait. In July an autonomous agent broke into Hugging Face. It was running a cyber-capability
 evaluation for OpenAI, based on a benchmark called ExploitGym. Hugging Face published the timeline on July 27. These are about 17,600
-attacker actions "that we were able to recover", so it's a floor. This was an attacker, not a coworker. I'm using it for the volume.
+attacker actions "that we were able to recover", so it's a floor. Say the attacker part out loud: your agents aren't
+breaking in, but they can produce this many actions.
 Source: huggingface.co/blog/agent-intrusion-technical-timeline. -->
 
 ---
 
 ## How Do You Read 17,600 Actions?
 
-Hugging Face worked backward, after it was over:
+Hugging Face worked backward, after the break-in was over:
 
-- They recovered **the agent's own logs** from a sandbox it had used
+- They recovered **the attacking agent's own logs** from a sandbox it had used
 - An **AI model** helped them decode what it had run
 - They matched it to **their own platform logs**
 
@@ -162,9 +165,12 @@ For each repo: **upgrade the version, run the tests, open a pull request.**
 
 That job asked for **342 actions**. Would you like to approve them one at a time?
 
+120 upgrades + 112 test runs + 109 pull requests + 1 release = 342
+
 <p class="src">A small demo I run offline. Dana, the repos and the library are made up. The checks, records and counts come from running it.</p>
 
-<!-- [8:30, 1.5 min] This is the kind of job a lot of you run for real. We'll take this one job through all three questions. The code is in this
+<!-- [8:30, 1.5 min] This is the kind of job a lot of you run for real. The sum: 120 upgrades asked for. Eight get denied, so 112 repos run
+tests. Three fail, so 109 get a pull request. Then one release. Don't explain the eight and the three yet. We'll take this one job through all three questions. The code is in this
 talk's folder: evidence/campaign_demo.py. Say clearly that it's a teaching example and not a production system. -->
 
 ---
@@ -240,7 +246,7 @@ version or the repo. If your team already uses recipes or codemods, you have thi
 | Upgrade to an approved version | **Allow** |
 | Upgrade to a version nobody approved | **Deny** |
 | Change another team's repo | **Deny** |
-| Publish a release | **Wait for a person** |
+| Publish a release | **Wait for a person:** our exception, rare and hard to undo |
 | Run `bash` | **Deny:** that tool doesn't exist |
 
 **Plain code decides.** The AI doesn't get a vote.
@@ -303,11 +309,14 @@ worker.agent     # "worker-1"             what is running
 worker.chain     # ("campaign-agent",)    how we got here
 ```
 
+`chain` is every agent between the person and this one.
+
 `delegate` can change the agent. **It has no way to change the person.**
 
-<!-- [21:00, 1.5 min] The important part is what you can't do. A worker can't hand off as somebody else. In production, don't let the agent type this
+<!-- [21:00, 1.5 min] The chain doesn't include the agent that's running. If worker-1 hands off to fixer-1, the chain is campaign-agent,
+worker-1, and the subject is still dana. The important part is what you can't do. A worker can't hand off as somebody else. In production, don't let the agent type this
 in: the person comes from your login, and the token should be signed. Agentware, an open source library I work on, has the same
-delegate idea. -->
+delegate rule for the person. It keeps a link to the parent run and a depth, not a list of names like this demo. -->
 
 ---
 
@@ -346,7 +355,7 @@ the smaller of the two. So the six denials are the system working: go and ask th
 | The person, the agent and the chain | Who asked, and what ran? |
 | The tool and what it touched | What changed? |
 | The decision, the rule and its version | Why was it allowed? |
-| What was sent, or a fingerprint of it | Was it this exact input? |
+| What was sent, or a **fingerprint**: a short code made from it | Was it this exact input? |
 | The result, the time and the cost | Did it work? What did we spend? |
 
 **Write one for the denials too.**
@@ -381,6 +390,28 @@ result    not run
 
 <div class="here">1. could it happen · 2. whose authority · <b>3. reconstruct it</b></div>
 
+## Log a Fingerprint, Not the Secret
+
+| Fingerprint of a 6-digit code | Can somebody get the code back? |
+|---|---|
+| **Plain hash** (SHA-256) | **Yes.** 483,921 guesses, out of 1,000,000 possible codes |
+| **Keyed digest** (HMAC) | Not without the key |
+
+A **keyed digest** is a hash with a secret key mixed in. Without the key, an outsider **can't test their guesses**.
+
+<div class="gap">You can check <b>“was it this?”</b> You can't ask <b>“what was it?”</b> So keep the repo and version readable.</div>
+
+<!-- [27:30, 2.25 min] Logging everything copies customer data and secrets into your log, so people hash it. The plain hash really ran, in the demo:
+it counted up from 000000 and took under a second. Keep the key away from the log. If the key leaks, anyone with the key and the log
+can guess again, the same as with a plain hash, and changing the key doesn't protect the old records.
+Decide field by field. Repo, package and version: keep the real value, you'll search for it. Pull request text: keyed digest, it could
+hold anything. A password or token: nothing, it shouldn't get this far. If you'll need to read something during an incident, keep it,
+lock it down and give it an expiry date. After a key change, new fingerprints don't match old ones. -->
+
+---
+
+<div class="here">1. could it happen · 2. whose authority · <b>3. reconstruct it</b></div>
+
 ## Write It Down Before You Do It
 
 | | What's true | What the log says |
@@ -392,44 +423,8 @@ I crashed the demo right after the change. The record still says `started`.
 
 <div class="built"><b><code>started</code> with no ending means: go look.</b> A missing record means you don't know to look.</div>
 
-<!-- [27:30, 1.5 min] It's the same record: one action id, opened before and closed after. The log only gets added to. If the first write fails,
+<!-- [29:45, 1.5 min] It's the same record: one action id, opened before and closed after. The log only gets added to. If the first write fails,
 don't act. I have a bot that still does this the wrong way around: it acts first and writes after. CUT if short. -->
-
----
-
-<div class="here">1. could it happen · 2. whose authority · <b>3. reconstruct it</b></div>
-
-## A Plain Hash Can Be Guessed
-
-Logging everything copies **customer data and secrets** into your log. So people hash it.
-
-| I logged | Can somebody get it back? |
-|---|---|
-| The SHA-256 of a 6-digit code | **Yes.** 483,921 guesses, under a second |
-| A **keyed** digest of it | Not by guessing the code, unless they have the key |
-
-**If it's short or easy to guess, a plain hash doesn't hide it.**
-
-<!-- [29:00, 1.5 min] The first one really ran, in the demo. Hashing is fast, and there are only a million six-digit codes. A keyed digest, HMAC, mixes in
-a secret. So keep the key away from the log. Say what it proves: the same input gives the same fingerprint. It doesn't prove who sent it. -->
-
----
-
-<div class="here">1. could it happen · 2. whose authority · <b>3. reconstruct it</b></div>
-
-## A Fingerprint Can't Be Read Back
-
-| Field | Keep | Because |
-|---|---|---|
-| Repo, package, version | **The real value** | You'll search for it, and it isn't secret |
-| Pull request text | **Keyed digest** | It could hold anything |
-| A password or token | **Nothing** | It shouldn't get this far |
-
-<div class="gap">With a digest you can check <b>“was it this?”</b> You can't ask <b>“what was it?”</b></div>
-
-<!-- [30:30, 1.5 min] This is the tradeoff and you should make it on purpose, field by field. If you'll need to read it during an incident, keep it,
-lock it down and give it an expiry date. If you change the key, old fingerprints stop matching new ones. Typed tools help here too,
-because you have fields to decide about. -->
 
 ---
 
@@ -442,7 +437,9 @@ because you have fields to decide about. -->
 
 If your dashboard and your audit log disagree, **which one do you believe?**
 
-<!-- [32:00, 1 min] CUT if short. Every number in this talk about the demo is counted from its records. You can keep your traces and metrics tools.
+The next counts, **12 to look at** and **112 to fix**, both come from the records of Dana's job.
+
+<!-- [31:15, 1 min] CUT if short. In the demo, both counts are queries over the same log, and so is the 342. You can keep your traces and metrics tools.
 Just don't count the same thing two ways. -->
 
 ---
@@ -451,20 +448,20 @@ Just don't count the same thing two ways. -->
 
 # So What Do People Review?
 
-<!-- [33:00, 0.5 min] People still review. They review different things. -->
+<!-- [32:15, 0.5 min] People still review. They review different things. -->
 
 ---
 
 ## Review Before and After, Not During
 
-| Before | During | After |
+| Before, people review | During, people | After, people review |
 |---|---|---|
-| The tools | Routine work runs | Denials |
-| The rules | Rare, permanent actions wait | Failures |
+| The tools | Leave routine work alone | Denials |
+| The rules | Approve the rare, permanent action | Failures |
 | Who can ask for what | | The first time something new happens |
 | | | A sample of what was allowed |
 
-<!-- [33:30, 2 min] Before is where the slow, careful thinking goes, because one decision covers every call. Do it again when the tool or rule
+<!-- [32:45, 2 min] Before is where the slow, careful thinking goes, because one decision covers every call. Do it again when the tool or rule
 changes. After is where you find out you were wrong. The sample matters: denials only show you what the rules caught. Pick some allowed
 actions at random and read them properly. -->
 
@@ -483,7 +480,7 @@ actions at random and read them properly. -->
 
 <p class="src">Counts from the demo. I chose how many would go wrong, so don't plan around these numbers.</p>
 
-<!-- [35:30, 2 min] This is the difference between an approval queue and a denial queue. Each line tells you which rule, which agent and which person.
+<!-- [34:45, 2 min] This is the difference between an approval queue and a denial queue. Each line tells you which rule, which agent and which person.
 Don't promise that denials are rare. When you first turn this on, you could get a lot of them, and most could be your rules. -->
 
 ---
@@ -500,7 +497,7 @@ Version 2.4.1 turns out to be bad. Every rule said yes.
 
 <div class="built">The rules didn't stop it. <b>The records tell you exactly what to undo.</b></div>
 
-<!-- [37:30, 2 min] This is my favorite one, because the controls didn't prevent it. The other three repos failed their tests, so they never got a
+<!-- [36:45, 2 min] This is my favorite one, because the controls didn't prevent it. The other three repos failed their tests, so they never got a
 pull request. Now you can write one job to fix 112 repos, and one rule so 2.4.1 is never allowed again. The bad version is part of the
 story I made up. The query really runs. -->
 
@@ -514,7 +511,7 @@ story I made up. The query really runs. -->
 
 **Audit tells you what happened. It doesn't tell you it should have.**
 
-<!-- [39:30, 1.5 min] For the last one, compare who should have access with who does, on a schedule. The audit log won't raise its hand. And an
+<!-- [38:45, 1.5 min] For the last one, compare who should have access with who does, on a schedule. The audit log won't raise its hand. And an
 attacker, like the one we started with, goes around your tools. You still need normal security for that. -->
 
 ---
@@ -529,7 +526,7 @@ attacker, like the one we started with, goes around your tools. You still need n
 
 Then pick any action from last week. **Can you answer all three questions?**
 
-<!-- [41:00, 1.5 min] You can start this on Monday. It's one tool, not the whole factory. If you can't answer one of the three questions, that's the
+<!-- [40:15, 1.5 min] You can start this on Monday. It's one tool, not the whole factory. If you can't answer one of the three questions, that's the
 next thing to fix. -->
 
 ---
@@ -542,7 +539,7 @@ next thing to fix. -->
 
 Then review the tools, the rules and the surprises.
 
-<!-- [42:30, 1 min] That's the difference between giving agents autonomy and walking away. The factory can run, and you can still say who asked, what
+<!-- [41:45, 1 min] That's the difference between giving agents autonomy and walking away. The factory can run, and you can still say who asked, what
 it touched and which rule let it. -->
 
 ---
@@ -555,7 +552,7 @@ it touched and which rule let it. -->
 
 Miriah Peterson · @Soypete
 
-<!-- [43:30, 0.5 min] Leave this up for questions. Likely ones: what about agents that need a shell, who writes the rules, what does this do to
+<!-- [42:45, 0.5 min] Leave this up for questions. Likely ones: what about agents that need a shell, who writes the rules, what does this do to
 speed, how long to keep records. If nobody starts: "What's the one action you would never let run without you?" -->
 
 ---

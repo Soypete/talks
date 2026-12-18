@@ -153,6 +153,7 @@ def main():
     rows = log.latest()
     print("## the campaign")
     print("actions asked for:", len(rows), "| log lines:", len(log.lines))
+    print("by tool:", dict(Counter(r["tool"] for r in rows)))
     print("decisions:", dict(Counter(r["decision"] for r in rows)))
     print("tests failed:", sum(r["outcome"] == "failed" for r in rows))
     print("pull requests:", sum(r["tool"] == "open_pull_request" and r["outcome"] == "done" for r in rows))
