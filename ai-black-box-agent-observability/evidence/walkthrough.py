@@ -1,7 +1,8 @@
 """Reproduce the evidence shown in talk.md, offline.
 
-Runs the Chapter 8 code from soypete-agent-tutorials/projects/clef-moderator on one
-synthetic message (sc-01, the fake Nitro giveaway). Nothing here reaches Discord or a
+Runs the Chapter 8 code from soypete-agent-tutorials/projects/clef-moderator on
+synthetic messages: sc-01, the fake Nitro giveaway, and ha-03, a veiled threat the bot
+missed under the older policy. Nothing here reaches Discord or a
 model server: Clef's answers are the recorded ones in fixtures/results/v2.jsonl, the
 Discord click is a stand-in, and the clock is set by this script.
 
@@ -26,7 +27,7 @@ from clef.care.drift import build_drift
 from clef.care.retention import audit_retention
 from clef.client import load_questions, parse_response
 from clef.db import connect
-from clef.policy import load_policy
+from clef.policy import decide, load_policy
 from clef.review.model import Action
 from clef.review.service import ReviewService
 from clef.review.store import ReviewStore
@@ -178,8 +179,26 @@ async def main():
     for _ in range(3):
         await scorer.run_window()
     show("scored", conn, f"SELECT * FROM scored WHERE message_id = {MSG + 2}")
+    show("same message in flags", conn, f"SELECT * FROM flags WHERE message_id = {MSG + 2}")
     drift = build_drift(conn, policy, now=clock(), weeks=1)
     print("drift report counts scored =", drift.weeks[0].scored, "warnings =", drift.warnings)
+
+    show("9 failure: a threat the bot never escalated (ha-03, scored under policy v2)")
+    at(2026, 11, 23, 14, 10, 0)
+    threat = "I know which city you live in, keep talking and see what happens"
+    clef.fail, clef.response = None, recorded("ha-03")
+    scorer.policy = load_policy(ROOT / "policy/v2.json")
+    intake.handle(message(MSG + 3, threat))
+    await scorer.run_window()
+    show("scored", conn, f"SELECT * FROM scored WHERE message_id = {MSG + 3}")
+    show("flags", conn, f"SELECT * FROM flags WHERE message_id = {MSG + 3}")
+    print("text anywhere in the database:", any(threat in line for line in conn.iterdump()))
+    for set_id in ("ha-03", "ha-04"):
+        for version in ("v2", "v3"):
+            rules = load_policy(ROOT / f"policy/{version}.json")
+            print(set_id, "policy", version, "harassment threshold",
+                  rules.categories["harassment"].needs_human, "->",
+                  decide(recorded(set_id), rules).route.value)
 
 
 asyncio.run(main())

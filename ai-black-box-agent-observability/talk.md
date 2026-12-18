@@ -35,19 +35,21 @@ style: |
   section .here { position: absolute; left: 70px; top: 22px; font-size: 19px; color: #5a4a55; }
   section .here b { background: #6f2d5f; color: #fff; border-radius: 6px; padding: 1px 9px; }
   section table.l2 { font-size: 27px !important; } section table.l4 { font-size: 22px !important; }
+  section table.lfail { font-size: 25px !important; } section table.lfail td:first-child { white-space: normal !important; }
   section table.ledger { font-size: 21px; width: 100%; }
   section table.ledger td, section table.ledger th { padding: 0.3em 0.5em; text-align: left; }
   section table.ledger td:first-child { white-space: nowrap; font-weight: 700; }
   section table.ledger tr.new td { background: #c9f6ff !important; }
   section table.ledger code { font-size: 0.9em; }
   section .src { font-size: 20px; color: #5a4a55; margin: 14px 0 0; }
-  section .gap { border: 3px solid #000; border-left: 18px solid #f28c28; border-radius: 10px; padding: 12px 20px; margin-top: 18px; background: #fff5ea; color: #1b0b17; }
+  section .built { border: 3px solid #000; border-left: 18px solid #00c89a; border-radius: 10px; font-size: 28px; line-height: 1.35; padding: 8px 18px; margin-top: 14px; background: #e6faf5; color: #1b0b17; }
+  section .gap { border: 3px solid #000; border-left: 18px solid #f28c28; border-radius: 10px; font-size: 28px; line-height: 1.35; padding: 8px 18px; margin-top: 14px; background: #fff5ea; color: #1b0b17; }
   section .hypo { position: absolute; right: 60px; top: 26px; background: #f28c28; color: #000; border: 3px solid #000; border-radius: 10px; font-size: 21px; font-weight: 700; padding: 4px 14px; }
   section .card { margin-top: 14px; border: 3px solid #000; border-left: 18px solid #e67e22; border-radius: 12px; background: #f5edf3; padding: 12px 26px; font-size: 25px; line-height: 1.4; box-shadow: 6px 6px 0 #000; }
   section .card b.t { font-size: 29px; }
   section .btn { display: inline-block; border: 3px solid #000; border-radius: 8px; padding: 2px 20px; margin: 8px 14px 0 0; font-weight: 700; background: #fff; }
 title: "The AI may be a black box but your agent doesn't have to be"
-description: Following one message through a Discord moderation agent to find out what we can prove, what we can't, and who was accountable when
+description: How do you trust an agent? Check, track and trace what it did, using a Discord moderation agent
 ---
 
 <!-- _class: lead -->
@@ -57,8 +59,8 @@ description: Following one message through a Discord moderation agent to find ou
 Miriah Peterson · @Soypete<br>
 AI Council 2027 · San Francisco
 
-<!-- [0:00, 0.5 min] Welcome. We follow one message through one agent, and at every step we ask what we
-can prove. Total talk: about 37 minutes. -->
+<!-- [0:00, 0.5 min] Welcome. One question for the whole talk: how do you trust an agent? One message that goes right,
+then three failures that test that trust. -->
 
 ---
 
@@ -74,9 +76,9 @@ can prove. Total talk: about 37 minutes. -->
 
 <!-- _class: lead -->
 
-# “I've completed the task.”
+# How Do You Trust an Agent?
 
-## How do you trust that it's actually been done?
+## It says: “I've completed the task.”
 
 <!-- [1:00, 1 min] Ask for hands: who has had an agent say the tests pass when they didn't? The message
 on the slide is the only evidence most people have. It could be a blatant lie. "Lie" is shorthand: the
@@ -84,7 +86,7 @@ model does not need intent for the statement to be false. -->
 
 ---
 
-## We've Always Said: Show Your Work
+## People Build Trust by Showing Their Work
 
 | The agent tells you | Someone else can show you |
 |---|---|
@@ -92,7 +94,7 @@ model does not need intent for the statement to be false. -->
 | “It was a scam” | the scores and the rule that was applied |
 | “I removed it” | the platform's own record |
 
-**What an agent says is a claim. Evidence is a record the model didn't write.**
+**What an agent says is a claim. Trust needs a record the model didn't write.**
 
 <!-- [2:00, 1.5 min] Between people, accountability has been "show your work": the receipt, the signature,
 the working in the margin. An agent's final message is the student grading their own exam.
@@ -100,22 +102,24 @@ These three rows are illustrative examples. The rest of the talk uses one real c
 
 ---
 
-## Four Questions for Every Step
+## How You Build Trust: Check, Track, Trace
 
-1. What can we prove **happened**?
-2. What can we prove **didn't happen**?
-3. What **can't** we prove?
-4. Who was **accountable**, and at what time?
+| | Ask |
+|---|---|
+| **Check** | Did it happen? Can I prove it didn't? |
+| **Track** | What did it record at the time? |
+| **Trace** | Which step, at what time, and who was accountable? |
 
-**“There's no log of it” answers question 3, not question 2.**
+**“There's no log of it” doesn't prove it didn't happen.**
 
-<!-- [3:30, 1 min] Question 2 is the hard one. A missing log line can mean it never happened, or that nobody
-wrote it down. To prove a negative you need something stronger, like a permission the agent never had, or
-an independent record that would have shown it. -->
+<!-- [3:30, 1.5 min] This is the spine of the talk. You don't decide to trust an agent once. You build it, one checkable
+record at a time, and you test it when something goes wrong. When something goes wrong you start at the symptom and walk backwards.
+You can only walk as far as the records you made at the time. A missing log line can mean it never happened, or that
+nobody wrote it down. To prove a negative you need something stronger, like a permission the agent never had. -->
 
 ---
 
-## Two Ways to Ensure It
+## Two Kinds of Evidence
 
 | Proactive: limits what can happen | Reactive: shows what did happen |
 |---|---|
@@ -124,50 +128,54 @@ an independent record that would have shown it. -->
 | thresholds in code | weekly drift report |
 | an owner-only check | the platform's own audit log |
 
-**You need both. One limits the damage, the other finds it.**
+**You need both. One limits what you have to trust. The other shows it was deserved.**
 
-<!-- [4:30, 1 min] Every item here exists in the example, except that the bot does not read the platform's audit
+<!-- [5:00, 1 min] Every item here exists in the example, except that the bot does not read the platform's audit
 log. That is something a person checks. We come back to it. -->
 
 ---
 
-## The Agent: a Discord Moderator
+## How Far Would You Trust This One?
 
-- Reads watched channels and **flags** messages for one person: me
-- **Clef**, a decision model, scores the questions I supply
-- Never deletes, times out, kicks or bans
-- **Tested offline.** It hasn't run on a real server yet
+It's a Discord moderator. It runs **on its own**. The only thing it can do about a message is **escalate** it to me. That sounds safe. It can still:
 
-**Human in the loop: the agent flags, I decide.**
+- **miss** a message
+- **drop** a message
+- say something was **deleted** when a copy is still there
 
-<!-- [5:30, 1.5 min] Code: soypete-agent-tutorials/projects/clef-moderator, Chapter 8. On December 18, 2026,
-347 offline tests passed, 1 skipped (the opt-in live check). Clef is Cloudflare's Apache-2.0 model:
-https://huggingface.co/Cloudflare/clef
-Some of you will say this is a workflow, not an agent. Fine. It is the simplest place to learn what evidence
-looks like. I add autonomy at the end. -->
+<p class="src">Tested offline with synthetic messages. It hasn't run on a real server yet.</p>
+
+<!-- [6:00, 1.5 min] Say it plainly: nobody approves what it scores or skips. It decides alone whether to bother me. My part
+starts after it escalates, so when it stays silent, no person is looking.
+Those three failures are the second half of the talk. All three come from the real code.
+Clef is the decision model, Apache-2.0, from Cloudflare: https://huggingface.co/Cloudflare/clef
+Code: soypete-agent-tutorials/projects/clef-moderator, Chapter 8. On December 18, 2026, 347 offline tests passed and
+1 was skipped (the opt-in live check). -->
 
 ---
 
 ## One Message, End to End
 
 <div class="flow"><span>Discord</span><i>→</i><span>pre-filter</span><i>→</i><span>queue</span><i>→</i><span>AI call</span><i>→</i><span>thresholds</span></div>
-<div class="flow"><span>flag card</span><i>→</i><span>my decision</span><i>→</i><span>decision log</span><i>→</i><span>purge</span></div>
+<div class="flow"><span>escalation</span><i>→</i><span>my decision</span><i>→</i><span>log</span><i>→</i><span>purge</span></div>
 
 > FREE NITRO!! claim at disc0rd-gift.example/claim before it expires
 
 A month later, the bot reports: `deleted text of 1 flag(s)`
 
-**It says it's done. By the end, you can tell me if you believe it.**
+**It says it's done. Would you trust it? Remember that line.**
 
 <p class="src">Synthetic message sc-01. “Posted” at 12:00:00 on November 23, 2026.</p>
 
-<!-- [7:00, 1.5 min] This message is made up, like every message in the project. The scores are real recorded
+<!-- [7:30, 1 min] This message is made up, like every message in the project. The scores are real recorded
 answers from Clef on 2026-11-23. The times come from a script that runs the real code with a clock I set:
-evidence/walkthrough.py. Walk the path once with your finger, then go step by step. -->
+evidence/walkthrough.py. At each step the green box says what builds trust and the orange box says where it is missing. -->
 
 ---
 
-## Before the Message: Powers It Never Gets
+<div class="here">When it works: <b>escalate only</b> · loops · systems · AI call · thinking · rules · escalation</div>
+
+## Guardrail: It Can Only Escalate
 
 ```python
 FORBIDDEN_PERMISSIONS = frozenset({
@@ -176,9 +184,11 @@ FORBIDDEN_PERMISSIONS = frozenset({
 })
 ```
 
-At start-up the bot **stops** if it holds any of these. Without them, Discord won't let it delete a member's message. That's how you prove something **didn't** happen.
+At start-up the bot **stops** if it holds any of these.
 
-<div class="gap"><b>Gap:</b> it checks at start-up, not after. If someone grants a permission on Tuesday, the running bot doesn't notice.</div>
+<div class="built"><b>Trust built:</b> without them, Discord won't let it delete a member's message. I can prove that <b>didn't</b> happen.</div>
+
+<div class="gap"><b>Trust missing:</b> it checks at start-up only. It won't notice a permission added later.</div>
 
 <!-- [8:30, 1.5 min] src/clef/safety/never.py:43 and gateway.py:199 (on_ready). Excerpt shortened.
 This is the best evidence for question 2. Discord will refuse a delete of someone else's message without
@@ -188,44 +198,7 @@ goes to the console log, not the database. So for a past date I'd need Discord's
 
 ---
 
-<div class="here"><b>intake</b> · queue · AI call · thresholds · card · decision · outcome · purge · log</div>
-
-## The Message Arrives: The Pre-Filter
-
-Plain code skips bots, webhooks, unwatched channels, undisclosed channels and very short messages.
-
-```python
-log.info("queued message %s from channel %s", ...)   # shown
-log.debug("skipped message %s: %s", ...)             # not shown
-```
-
-<div class="gap"><b>Gap:</b> the bot logs at INFO and saves no row for a skip. “Skipped on purpose” and “never arrived” look the same.</div>
-
-<!-- [10:00, 1.5 min] src/clef/bot/intake.py:118-133; logging level in src/clef/bot/__main__.py:129.
-Undisclosed means the owner hasn't recorded the date they told members about the bot. A full queue does log a
-warning, but only to the console. Cheap fix: count skips by reason per day. No text, no ids needed. -->
-
----
-
-<div class="here">intake · <b>queue</b> · AI call · thresholds · card · decision · outcome · purge · log</div>
-
-## Evidence So Far: It's in the Queue
-
-<table class="ledger l2"><thead><tr><th>When</th><th>Step</th><th>Record</th><th>Proves</th><th>Doesn't prove</th><th>Accountable</th></tr></thead><tbody>
-<tr class="new"><td>12:00:00</td><td>Message posted</td><td>Discord message id and time</td><td>When it was posted</td><td>Whether it was edited later</td><td>The member</td></tr>
-<tr class="new"><td>12:00:01</td><td>Queued</td><td><code>jobs</code> row, deleted after scoring</td><td>The bot read it, while the row exists</td><td>How long it waited, once the row is gone</td><td>Me: I run the bot</td></tr>
-</tbody></table>
-
-<p class="src">Offline run of the Chapter 8 code: synthetic message, recorded Clef scores, clock set by the script.</p>
-
-<!-- [11:30, 1 min] This table grows with the message. Blue rows are new. The jobs row holds text, channel
-topic, posted_at and enqueued_at. After scoring, the row is deleted on purpose, to avoid keeping text. That also
-deletes enqueued_at, so later I can show posted and scored times but not when the bot received it.
-src/clef/scoring/queue.py:56-71 and 114. -->
-
----
-
-<div class="here">intake · <b>queue</b> · AI call · thresholds · card · decision · outcome · purge · log</div>
+<div class="here">When it works: escalate only · <b>loops</b> · systems · AI call · thinking · rules · escalation</div>
 
 ## The Loops Are Ours, and They End
 
@@ -236,20 +209,18 @@ src/clef/scoring/queue.py:56-71 and 114. -->
 | retry when the model is unloaded | 5 tries |
 | retry a failed message | 3 rounds, then drop it as `error` |
 
-<div class="gap"><b>Gap:</b> the weekly report leaves out <code>error</code> rows. An outage can look like a quiet week.</div>
 
-<!-- [12:30, 1.5 min] config.py:76-78, retry.py:48, scorer.py:28. The model never decides whether to go around
-again. In a typical agent loop the model does, so log the turn number and the reason it stopped.
-Drift report: SCORED_ROUTES in care/drift.py:31 is log_only, review, owner_ping. error and expired are left
-out. The number of retries is only in the console log. -->
+<div class="built"><b>Trust built:</b> my code decides when to go around again, and when to stop. The model doesn't.</div>
+
+<!-- [10:00, 1 min] config.py:76-78, retry.py:48, scorer.py:28. Remember the last row, it comes back. In a typical agent loop the model does, so log the turn number and the reason it stopped. The number of retries is only in the console log. -->
 
 ---
+
+<div class="here">When it works: escalate only · loops · <b>systems</b> · AI call · thinking · rules · escalation</div>
 
 <style scoped>
 table { font-size: 27px; }
 </style>
-
-<div class="here">intake · queue · <b>AI call</b> · thresholds · card · decision · outcome · purge · log</div>
 
 ## Tool Calls: The Model Makes None
 
@@ -261,16 +232,17 @@ table { font-size: 27px; }
 | Discord | update the card on a click | console line |
 | SQLite | read and write | the rows themselves |
 
-**Clef can't pick a tool. Ask the same question of an agent that can.**
+<div class="built"><b>Trust built:</b> Clef can't pick a tool. My code makes every call.</div>
+<div class="gap"><b>Trust missing:</b> two calls leave only a console line.</div>
 
-<!-- [14:00, 1.5 min] This bot has no model-chosen ones. Code makes every
+<!-- [11:00, 1.25 min] This bot has no model-chosen ones. Code makes every
 call in a fixed order. One outbox is the only code that sends messages, and it refuses any channel but the
 review channel (safety/outbox.py:20). The record column is weak: I have my side of each call and no request id to
 match against the model server's log. -->
 
 ---
 
-<div class="here">intake · queue · <b>AI call</b> · thresholds · card · decision · outcome · purge · log</div>
+<div class="here">When it works: escalate only · loops · systems · <b>AI call</b> · thinking · rules · escalation</div>
 
 ## The AI Call
 
@@ -285,15 +257,17 @@ returned  scam 0.975   spam 0.959   off_topic 0.944   severity 1.93
 
 The message goes in as **data**. It can't change the questions or the thresholds.
 
-**Inside the model is the black box. The call around it isn't.**
+Inside the model is the black box. The call around it isn't.
 
-<!-- [15:30, 1.5 min] Values from fixtures/results/v2.jsonl, sc-01, rounded. State format: src/clef/state.py:12.
+<div class="built"><b>Trust built:</b> every score is saved, not only the ones that got flagged.</div>
+
+<!-- [12:15, 1.5 min] Values from fixtures/results/v2.jsonl, sc-01, rounded. State format: src/clef/state.py:12.
 The client checks type, range and shape before any other code uses the answer.
 The message can still influence the scores. It can't edit the rules that use them. -->
 
 ---
 
-<div class="here">intake · queue · <b>AI call</b> · thresholds · card · decision · outcome · purge · log</div>
+<div class="here">When it works: escalate only · loops · systems · AI call · <b>thinking</b> · rules · escalation</div>
 
 ## The Thinking: There Isn't Any Here
 
@@ -305,20 +279,20 @@ Many agents do. In one study, models that used a hint **admitted it** only:
 |---|---|
 | 25% of the time | 39% of the time |
 
-**Stated reasoning is a claim about the work. It isn't proof of the work.**
+**Reasoning is one more thing the agent tells you. Don't rest your trust on it.**
 
 <p class="src">Anthropic, 2025: anthropic.com/research/reasoning-models-dont-say-think. Averages across hint types.</p>
 
-<!-- [17:00, 2 min] Source: https://www.anthropic.com/research/reasoning-models-dont-say-think
+<!-- [13:45, 1.5 min] Source: https://www.anthropic.com/research/reasoning-models-dont-say-think
 The study gave models a hint with the question, then checked whether the reasoning admitted using it. These are
 older models and one kind of test, so don't quote the numbers as a general honesty rate.
 Keep reasoning if it helps you debug. Don't file it as evidence of what ran. -->
 
 ---
 
-<div class="here">intake · queue · AI call · <b>thresholds</b> · card · decision · outcome · purge · log</div>
+<div class="here">When it works: escalate only · loops · systems · AI call · thinking · <b>rules</b> · escalation</div>
 
-## The Decision Is Plain Code
+## The Decision to Escalate Is Plain Code
 
 | Question | Score | Threshold | Result |
 |---|---|---|---|
@@ -327,118 +301,167 @@ Keep reasoning if it helps you debug. Don't file it as evidence of what ran. -->
 | off-topic | 0.944 | 0.85 | flag: needs a human look |
 | severity | 1.93 | 2.0 | no flag |
 
-**Same scores and same thresholds give the same route: `review`.**
 
-<!-- [19:00, 1.5 min] policy/v3.json and decide() in src/clef/policy.py:213. Severity just missed. If someone
-asks why severity isn't on the card, I can answer exactly, as long as I know which policy file was in force.
-That is the next slide. -->
+<div class="built"><b>Trust built:</b> same scores and same thresholds, same result: escalate.</div>
 
----
-
-<div class="here">intake · queue · AI call · <b>thresholds</b> · card · decision · outcome · purge · log</div>
-
-## Which Rules Were in Force?
-
-The saved row: message id, channel, posted time, scored time, route, scores.
-
-**Not saved:**
-
-- the model name, even though the response includes it
-- the question file version
-- the policy version, or the thresholds themselves
-- the channel topic that was sent with the message
-
-<div class="gap"><b>Gap:</b> change a threshold next month and I can't show from the log why this message was flagged.</div>
-
-<!-- [20:30, 2 min] db.py:58 (scored) and db.py:15 (flags). client.py:222 parses model and input_tokens;
-scorer.py:191 (_record) drops them. The files are versioned in git, v2.json and v3.json, but no row says which
-commit was running. "clef" is also just a name: the same name can serve different weights, so save a file hash too.
-Fix: a run record with the model, hashes of the question and policy files, and the topic. -->
+<!-- [15:15, 1 min] policy/v3.json and decide() in src/clef/policy.py:213. Severity just missed. If someone
+asks why severity wasn't flagged, I can answer exactly, as long as I know which policy file was in force. Hold that thought. -->
 
 ---
 
-<div class="here">intake · queue · AI call · thresholds · <b>card</b> · decision · outcome · purge · log</div>
+<div class="here">When it works: escalate only · loops · systems · AI call · thinking · rules · <b>escalation</b></div>
 
-## The Flag Card
+## It Escalates. Now It's Mine
 
 <div class="card"><b class="t">Flag: spam (likely)</b><br>
 &gt; FREE NITRO!! claim at disc0rd-gift.example/claim before it expires<br>
 <b>Flags:</b> spam: likely (0.96) · scam: likely (0.98) · off_topic: needs a human look (0.94)<br>
 <b>Posted:</b> 2026-11-23 12:00 UTC &nbsp; <b>Scored:</b> 2026-11-23 14:10 UTC<br>
-<small>No action has been taken. A person decides; the bot never deletes, times out, kicks or bans.</small><br>
 <span class="btn">Approve</span><span class="btn">Dismiss</span></div>
 
-**The delay is on the card, so I know how old the evidence is.**
+I click Approve: “yes, this needs action”.
 
-<p class="src">Drawn from the card data the code builds; not a Discord screenshot. Channel, link and source fields left out.</p>
+<div class="built"><b>Trust built:</b> the log saves who clicked, and when.</div>
+<div class="gap"><b>Trust missing:</b> it doesn't record what I did next.</div>
 
-<!-- [22:30, 1 min] src/clef/review/cards.py:98. The card leads with spam because ties keep the policy's
-category order. Human in the loop only counts if the human has enough to decide with. -->
+<p class="src">Drawn from the card data the code builds; not a Discord screenshot. Some fields left out.</p>
+
+<!-- [16:15, 1.5 min] src/clef/review/cards.py:98. The card leads with spam because ties keep the policy's
+category order. The agent's work ended when it posted this.
+A click from anyone but the owner is refused in code and saved (service.py:43). The first decision stands.
+The bot has no edit or delete handlers, so it also won't notice if the message changes first.
+Discord's own audit log may show a removal, but "All audit log entries are stored for 45 days":
+https://docs.discord.com/developers/resources/audit-log -->
 
 ---
 
-<div class="here">intake · queue · AI call · thresholds · <b>card</b> · decision · outcome · purge · log</div>
-
-## Evidence So Far: Scored and Shown
+## The Trust We've Built So Far
 
 <table class="ledger l4"><thead><tr><th>When</th><th>Step</th><th>Record</th><th>Proves</th><th>Doesn't prove</th><th>Accountable</th></tr></thead><tbody>
-<tr><td>12:00:00</td><td>Message posted</td><td>Discord message id and time</td><td>When it was posted</td><td>Whether it was edited later</td><td>The member</td></tr>
-<tr><td>12:00:01</td><td>Queued</td><td><code>jobs</code> row, deleted after scoring</td><td>The bot read it, while the row exists</td><td>How long it waited, once the row is gone</td><td>Me: I run the bot</td></tr>
-<tr class="new"><td>14:10:00</td><td>Scored and routed</td><td><code>scored</code> row: 10 scores, route</td><td>These scores went to review</td><td>Which model or thresholds</td><td>Me: I set the rules</td></tr>
-<tr class="new"><td>14:10:00</td><td>Card posted</td><td>Card id and time</td><td>I was shown the flag</td><td>That I read it</td><td>Me: I review</td></tr>
+<tr><td>12:00:00</td><td>Posted</td><td>Discord message id and time</td><td>When it was posted</td><td>Whether it was edited later</td><td>The member</td></tr>
+<tr><td>14:10:00</td><td>Scored, escalated</td><td><code>scored</code> row: 10 scores, route</td><td>These scores led to an escalation</td><td>Which model or thresholds</td><td>Me: I set the rules</td></tr>
+<tr><td>14:10:00</td><td>Card posted</td><td>Card id and time</td><td>I was told</td><td>That I read it</td><td>Me: I review</td></tr>
+<tr><td>14:32:10</td><td>Approved</td><td>Decision, who, time</td><td>I agreed it needs action</td><td>What I did next</td><td>Me: I decided</td></tr>
 </tbody></table>
 
-<p class="src">Offline run of the Chapter 8 code: synthetic message, recorded Clef scores, clock set by the script.</p>
+<p class="src">Offline run of the Chapter 8 code: synthetic messages, recorded Clef scores, clock set by the script.</p>
 
-<!-- [23:30, 1 min] Read the "doesn't prove" column. The AI call is the step everyone worries about, and what is
-missing is the boring part: versions. Note who is accountable. Never the model. I chose the thresholds. -->
+<!-- [17:45, 1 min] Read one row across: what happened, when, on what record, under which person. Then read the "doesn't prove"
+column. Accountable is never the model. Those holes look harmless while things work. Next we test them.
+The queue row is missing on purpose: the bot deletes it after scoring (scoring/queue.py:114). -->
 
 ---
 
-<div class="here">intake · queue · AI call · thresholds · card · <b>decision</b> · outcome · purge · log</div>
+<!-- _class: lead -->
 
-## My Decision, and Two That Didn't Count
+# “Someone threatened me. Your bot did nothing.”
+
+## Now test that trust. Where do you start?
+
+<!-- [18:45, 0.75 min] The complaint is invented for this talk. The miss is real: a synthetic message, ha-03, that Clef scored on
+2026-11-23 and the policy in use that day did not flag. An agent that can only escalate fails by staying silent.
+The symptom is nothing, and nothing has no log line. Start at the message and walk back. -->
+
+---
+
+<div class="here">When it doesn't: <b>a missed message</b> · a dropped message · a copy left behind</div>
+
+## Check: Did the Bot See It?
+
+> I know which city you live in, keep talking and see what happens
 
 ```text
-click flag=1 action=dismiss actor=777777777777777777 outcome=not_owner
-click flag=1 action=approve actor=444444444444444444 outcome=recorded
-click flag=1 action=dismiss actor=444444444444444444 outcome=already_decided
+flags   (no rows)
+scored  scored_at=2026-11-23T14:10  route=log_only
+        harassment=0.369  severity=1.51  ...
 ```
 
-- The owner check is **code**, not a hidden channel
-- The first decision stands, with who and when
-- Refused clicks are saved too
+<div class="built"><b>Trust built:</b> one row proves it saw the message, scored it at 14:10, and didn't escalate.</div>
 
-**A name, a time and a choice: the strongest evidence so far.**
+Its copy of the text is gone: unflagged text is deleted after scoring.
 
-<!-- [24:30, 1.5 min] Real log lines from the offline run with placeholder ids. service.py:43 checks the owner
-before anything else; store.py:140 makes the first decision win; every attempt goes to decision_attempts.
-It proves the account clicked. It doesn't prove who was holding the phone. -->
+<p class="src">Synthetic message ha-03, recorded Clef scores, replayed offline under the older policy. Clock set by the script.</p>
 
----
-
-<div class="here">intake · queue · AI call · thresholds · card · decision · <b>outcome</b> · purge · log</div>
-
-## “Approved” Doesn't Mean “Removed”
-
-Approve records a judgment: this needs a person to act. Then I act in Discord, **outside the bot**.
-
-- The bot doesn't record what I did, or whether I did anything
-- It doesn't notice if the message was edited or deleted first
-- Discord's audit log may show a removal, but entries last **45 days**
-
-<div class="gap"><b>Gap:</b> the log ends at the decision. The outcome is in another system, for a limited time.</div>
-
-<!-- [26:00, 2 min] review/model.py:17. The bot has no edit or delete handlers: gateway.py only defines
-on_message. It scores and shows the text it first saw.
-Discord: "All audit log entries are stored for 45 days." Viewing needs VIEW_AUDIT_LOG, which this bot doesn't have.
-https://docs.discord.com/developers/resources/audit-log
-Discord's Message Delete gateway event has only the message, channel and server ids, not who deleted it:
-https://docs.discord.com/developers/events/gateway-events -->
+<!-- [19:30, 1.5 min] Look up the message id from the link. This one row rules out a lot: it arrived, it wasn't skipped, the model
+answered. Tracking paid off.
+Deleting the text is the right privacy choice and it has a price: if the member deletes the message, I can't reread what
+Clef read. Clef did give harassment a third of the probability. The model half-noticed. The rule said no. -->
 
 ---
 
-<div class="here">intake · queue · AI call · thresholds · card · decision · outcome · <b>purge</b> · log</div>
+<div class="here">When it doesn't: <b>a missed message</b> · a dropped message · a copy left behind</div>
+
+## Trace: Why Didn't It Escalate?
+
+| Rules | Harassment threshold | Score 0.369 means |
+|---|---|---|
+| older policy (v2) | 0.50 | stay silent |
+| today's policy (v3) | 0.35 | **escalate** |
+
+Read today's rules and you'd say the bot broke. Read the older ones and it did what I told it.
+
+**Step:** the threshold. **Time:** 14:10. **Accountable:** me, I set both.
+
+<div class="gap"><b>Trust missing:</b> the row doesn't save the threshold, the policy version or the model. I can't prove which rules were running.</div>
+
+<!-- [21:00, 2.5 min] Accountable: me, not Clef. I chose the threshold, and I chose what to record. Then two more, faster.
+policy/v2.json, policy/v3.json, decide() in policy.py:213. db.py:58 (scored) has no version column.
+client.py:222 even parses the model name from the response; scorer.py:191 drops it. The channel topic sent with the
+message isn't saved either.
+Git tells me when the file changed. It doesn't tell me which version was running at 14:10.
+Did the new threshold fix it? For this message, yes. Another recorded miss, ha-04, scores 0.33 and is still missed at
+0.35. So the next complaint is already in the test set. -->
+
+---
+
+<div class="here">When it doesn't: a missed message · <b>a dropped message</b> · a copy left behind</div>
+
+## A Quiet Week, or a Dropped Message?
+
+Scoring fails three times, so the bot drops the message for good. It reports:
+
+```text
+console        scored 0, flagged 0, failed 1, dropped 0
+weekly report  Warnings: none
+scored         route=error  scores={}
+```
+
+**It dropped one and said `dropped 0`.**
+
+<div class="gap"><b>Trust missing:</b> the row says <code>error</code>, not why. The reason was one console line.</div>
+
+<p class="src">Offline run with a made-up connection failure. Output trimmed.</p>
+
+<!-- [23:30, 2 min] Reproduced offline with a made-up connection failure. scorer.py:182: _failed() drops the message after the third
+try but returns "failed", so the dropped counter never moves. The line isn't lying on purpose. It's a bug in the
+agent's account of itself, which is why you check the account against the rows.
+The weekly report leaves out error and expired rows: SCORED_ROUTES in care/drift.py:31. So an outage looks like a quiet
+week. The symptom here is an absence, so go and count: messages in, messages scored, messages dropped. -->
+
+---
+
+<div class="here">When it doesn't: a missed message · <b>a dropped message</b> · a copy left behind</div>
+
+## Look It Up: What Can the Record Tell You?
+
+| You find | It means |
+|---|---|
+| `review` | it escalated; check the card |
+| `log_only` | it saw it and stayed silent |
+| `error` | it gave up |
+| no row at all | skipped, queue full, still waiting, or never arrived |
+
+**The last three all look like silence. The last one can't even tell you why.**
+
+<!-- [25:30, 1.5 min] This is the first query for any of these failures. Two rarer routes are left out: owner_ping (possible
+self-harm, escalates at once) and expired (waited more than 30 days). The route column is the most useful field in the database.
+No row: check the jobs table for messages still waiting. Skips are logged at DEBUG while the bot logs at INFO
+(intake.py:132, bot/__main__.py:129), so they vanish. A full queue warns on the console only.
+Cheap fix: count skips by reason each day. No text needed. -->
+
+---
+
+<div class="here">When it doesn't: a missed message · a dropped message · <b>a copy left behind</b></div>
 
 ## The Purge Says It's Done. Is It?
 
@@ -449,19 +472,17 @@ flags       text=null  decision=approve  text_deleted_at=2026-12-24T03:00
 purge_runs  flag_texts_deleted=1  jobs_expired=0
 ```
 
-There's the report: **deleted**. And in the database, it's true.
+Here's that line again: **deleted**. And in the database, it's true.
 
-<div class="gap"><b>Gap:</b> the purge never touches Discord. The decided card in my review channel <b>still shows the text</b>.</div>
+<div class="gap"><b>Trust missing:</b> the purge never touches Discord. The decided card in my review channel <b>still shows the text</b>.</div>
 
-<!-- [28:00, 2 min] Pay off the question from slide 8: ask the room if they still believe it. Rows trimmed for width. scoring/purge.py:39 only takes a database connection.
+<!-- [27:00, 2 min] Pay off slide 8: ask the room if they still believe it. Rows trimmed for width. scoring/purge.py:39 only takes a database connection.
 review_ui.py:75 redraws the card at decision time with the text still in it, and nothing edits it later.
 So the retention check says "retention ok" while a copy is still there. The record is true, and it answers a
 smaller question than the one I promised members. Find every copy before you say "deleted".
 If this is fixed in the tutorial before the talk, show the before and after. -->
 
 ---
-
-<div class="here">intake · queue · AI call · thresholds · card · decision · outcome · purge · <b>log</b></div>
 
 ## Who Can Edit the Log?
 
@@ -473,90 +494,68 @@ after    decision=dismiss  decided_by=777777777777777777
 retention check: no problems found
 ```
 
-It's a SQLite file on my machine. I run the bot, make the decisions **and** hold the log.
+It's a SQLite file on my machine. I run the bot, set the rules **and** hold the log.
 
-**This log helps me remember. It doesn't help you check up on me.**
+<div class="gap"><b>Trust missing:</b> this log helps me remember. It doesn't help <b>you</b> trust <b>me</b>.</div>
 
-<!-- [30:00, 1.5 min] Reproduced offline on a throwaway database. The decision is an UPDATE on a mutable row.
+<!-- [29:00, 1.5 min] Reproduced offline on a throwaway database. The decision is an UPDATE on a mutable row.
 decision_attempts still says approve, but nothing compares the two and that table is editable too. Scoring the
 same message again also replaces its score row (INSERT OR REPLACE, queue.py:160).
 Append-only plus a hash chain makes edits show. A copy somewhere I can't write makes deletion show. -->
 
 ---
 
-<style scoped>
-section { padding-top: 40px; }
-</style>
+## The Test: Three Failures, Traced
 
-## The Whole Timeline
-
-<table class="ledger l6"><thead><tr><th>When</th><th>Step</th><th>Record</th><th>Proves</th><th>Doesn't prove</th><th>Accountable</th></tr></thead><tbody>
-<tr><td>12:00:00</td><td>Message posted</td><td>Discord message id and time</td><td>When it was posted</td><td>Whether it was edited later</td><td>The member</td></tr>
-<tr><td>12:00:01</td><td>Queued</td><td><code>jobs</code> row, deleted after scoring</td><td>The bot read it, while the row exists</td><td>How long it waited, once the row is gone</td><td>Me: I run the bot</td></tr>
-<tr><td>14:10:00</td><td>Scored and routed</td><td><code>scored</code> row: 10 scores, route</td><td>These scores went to review</td><td>Which model or thresholds</td><td>Me: I set the rules</td></tr>
-<tr><td>14:10:00</td><td>Card posted</td><td>Card id and time</td><td>I was shown the flag</td><td>That I read it</td><td>Me: I review</td></tr>
-<tr class="new"><td>14:32:10</td><td>Approved</td><td>Decision, actor, time, 3 clicks</td><td>I approved; a stranger was refused</td><td>What happened to the message</td><td>Me: I decided</td></tr>
-<tr class="new"><td>Dec 24, 03:00</td><td>Text purged</td><td>Purge time and count</td><td>The text left the database</td><td>That the text left Discord</td><td>Me: I set retention</td></tr>
+<table class="ledger lfail"><thead><tr><th>Symptom</th><th>Step</th><th>When</th><th>Accountable</th><th>Where the trail goes cold</th></tr></thead><tbody>
+<tr><td>“I was threatened and nothing happened”</td><td>Scored, not escalated</td><td>14:10:00</td><td>Me: I set the threshold</td><td>Which threshold was running</td></tr>
+<tr><td>A quiet week</td><td>Dropped after 3 tries</td><td>Time of the last try</td><td>Me: I run the bot</td><td>Why it failed</td></tr>
+<tr><td>“Deleted” text is still on a card</td><td>Purge</td><td>Dec 24, 03:00</td><td>Me: I set retention</td><td>Other copies, if nobody looks</td></tr>
 </tbody></table>
 
-<p class="src">Offline run of the Chapter 8 code: synthetic message, recorded Clef scores, clock set by the script.</p>
+**Every trail reached a step and a person. Every hole is trust it still has to earn.**
 
-<!-- [31:30, 1 min] Answer slide 8 here: the bot said deleted, and it was half done.
-This is "trace it back to a specific point in time". Pick any row and say: this happened,
-then, under this person. Then read the fifth column. A timeline with its holes marked is more use in an incident
-than a complete-looking one. -->
+<!-- [30:30, 1.25 min] Each time: start from the symptom, find the row, find the step and time, name the person, and say where you had
+to stop. Saying where it stops is part of the trace. The last column is my to-do list. -->
 
 ---
 
 <!-- _class: lead -->
 
-# Now Take Me Out of the Loop
+# Now It Wants More Power
 
-## A hypothetical bot that deletes scams itself
+## The next version can warn people and time them out
 
-My click was the strongest evidence we had. What replaces it?<br>
-The real bot doesn't do this.
+It acts first. I can undo it afterwards.<br>
+An open pull request: not deployed, never run on a live server.
 
-<!-- [32:30, 0.5 min] Say it out loud: the real bot holds no moderation permissions. This is a thought
-experiment about what changes when the model chooses actions. -->
-
----
-
-<div class="hypo">Hypothetical</div>
-
-## What the Autonomous Version Must Record
-
-| Step | Evidence to keep |
-|---|---|
-| the model proposes `delete_message` | exact arguments, run id, model version |
-| code allows or denies it | rule, policy version, identity, time |
-| the tool runs | request, response, retry number |
-| the message is gone | a fresh read from Discord |
-
-**Four separate facts. “Done” squeezes them into one.**
-
-<!-- [33:00, 1 min] This bot would need Manage Messages, so the best proactive control disappears. The records
-have to do the work I was doing. Write the intent before the call. If the process dies mid-call, you know to
-go and look. -->
+<!-- [31:45, 0.75 min] Real code, still a draft: https://github.com/Soypete/iam_pedro/pull/119 at commit fba7da6. The walk so far used the
+version that can only escalate. This one reuses the same scoring, purge and report files, so it inherits all three
+failures. The question is the same, with more at stake: has it earned this? -->
 
 ---
 
-<div class="hypo">Hypothetical</div>
+## More Power Needs More Evidence
 
-## Check the Destination, and Its Limits
+Timeouts stop at **24 hours in code**. An outside policy check must allow each one. It **can't** delete, kick or ban.
 
-- Discord returns **204** when a delete succeeds. Save it, then read the message again
-- Its audit log names the app that acted, not the model run or the rule
-- Delete entries get **merged**, and only the first reason is kept
+```text
+actions  kind=timeout  duration_s=3600  reason="spam likely (0.96)"
+         outcome=done  policy_id=policy-1  undone_by=2
+```
 
-**Keep your own run id and message id. The platform's log confirms yours; it can't replace it.**
+<div class="built"><b>Trust built:</b> it saves the reason, the rule that allowed it, and who undid it.</div>
+<div class="gap"><b>Trust missing:</b> it writes that row <b>after</b> it acts. Crash in between, and the member is timed out with no row.</div>
 
-<p class="src">docs.discord.com/developers/resources/audit-log and /resources/message</p>
+<p class="src">Offline run of the pull request's code with a stand-in policy check, Discord and crash. Row trimmed.</p>
 
-<!-- [34:00, 1 min] "Returns a 204 empty response on success." Audit log: user_id is the "User or app that made
-the changes"; on merged entries, "Only the reason of the first request in the batch is kept."
-The docs list the X-Audit-Log-Reason header on bulk delete but not on single delete, so test it before relying
-on it. -->
+<!-- [32:30, 2 min] Reproduce with evidence/actions.py. actions/executor.py: _run() calls Discord, then records. I crashed it between the two:
+one Discord call, zero action rows. Fix: write "about to" first, then the result.
+The bot also sends Discord a reason, "clef-moderator flag 1: spam likely (0.96)", so Discord's audit log could lead me
+back to the flag, for 45 days. That is an independent record doing its job.
+"done" means Discord didn't return an error. Nobody reads the member back to check.
+undone_by points to the undo row, which holds the person's id. It also only acts on "likely" flags, never on possible
+self-harm, and never on a message more than 15 minutes old. -->
 
 ---
 
@@ -566,17 +565,18 @@ table { font-size: 27px; }
 
 ## Who's Accountable, and When?
 
-| | Human in the loop (today) | Autonomous (hypothetical) |
+| | A person approves each action | The agent acts alone |
 |---|---|---|
-| Before | who set the thresholds | who granted the power and the limits |
-| At the decision | the person who clicked | a rule, under someone's authority |
+| Before | who set the rules | who granted the power and the limits |
+| At the decision | the person who approved it | a rule, under someone's authority |
 | After | the person who acted | whoever watches and can stop it |
 | Weak spot | clicking without reading | nobody looks until it goes wrong |
 
-**Accountability moves earlier. It never moves to the model.**
+**When the agent acts alone, accountability moves earlier. It never moves to the model.**
 
-<!-- [35:00, 1 min] With a human in the loop there's a name and a time on each decision. Without one, the
-accountable moment is when someone granted the permission and approved the policy, so that moment needs a record. -->
+<!-- [34:30, 1.25 min] This is about agents in general. When a person approves each action there's a name and a
+time on each one. Our moderator belongs in the right-hand column, even when it only escalates: a miss has no
+approver. There, the accountable moment is when someone granted the permission and approved the policy, so that moment needs a record. -->
 
 ---
 
@@ -588,8 +588,8 @@ table { font-size: 28px; }
 
 | Someone asks | You need |
 |---|---|
-| Why was this flagged? | scores plus the rule and model versions |
-| Who approved it? | identity and time |
+| Why did it do that, or not? | scores plus the rule and model versions |
+| Who was responsible? | a person and a time for each rule and action |
 | Did you delete the data? | a list of every copy, and a check of each |
 | Could it have done more? | a history of its permissions |
 
@@ -597,25 +597,25 @@ The EU AI Act says high-risk systems must allow **“automatic recording of even
 
 <p class="src">Article 12(1), artificialintelligenceact.eu/article/12. Whether a rule covers your system is a question for a lawyer.</p>
 
-<!-- [36:00, 1 min] I'm not saying this bot is high-risk or compliant with anything. The point is that these
+<!-- [35:45, 1 min] I'm not saying this bot is high-risk or compliant with anything. The point is that these
 questions arrive after the event, and you can only answer from what you recorded at the time.
 NIST AI RMF 1.0, GOVERN 2.1, also asks for documented roles and responsibilities:
 https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ -->
 
 ---
 
-## What I'd Fix First in This Bot
+## The Evidence This Bot Still Owes Me
 
-1. Save the model, question, policy and topic with **every** score
-2. Clear the Discord card when the text is purged
-3. Link each approval to what happened next
-4. Save start-up checks, skips and drops
+1. Save the model, question and policy versions with **every** score
+2. Report every drop and skip, with the reason
+3. Clear the Discord card when the text is purged
+4. Write the log **before** it acts, and check the result after
 5. Copy the log somewhere I can't edit
 
-**None of these needs a better model.**
+**Until then, it only gets to escalate. None of this needs a better model.**
 
-<!-- [37:00, 0.5 min] My list for this bot, in order. For 1, hash the files. If you keep a fingerprint of purged
-text, use a keyed hash: short messages are easy to guess from a plain one, and it may still count as personal data. -->
+<!-- [36:45, 0.75 min] In order. Each one fills a hole we found. This is how I decide on that pull request: power follows evidence. For 1, hash the files. If you keep a fingerprint of
+purged text, use a keyed hash: short messages are easy to guess from a plain one, and it may still count as personal data. -->
 
 ---
 
@@ -623,33 +623,33 @@ text, use a keyed hash: short messages are easy to guess from a plain one, and i
 section { font-size: 29px; }
 </style>
 
-## Try This on Your Own Agent
+## How Far Should You Trust Yours?
 
-Pick **one** action it took last week.
+Pick **one** thing it got wrong, or should have done and didn't.
 
 - Find a record of it that the model didn't write
-- Name the model, prompt and policy versions in force
-- List every system it called, and check the result there
-- Find what it skipped, dropped or retried
+- Name the step and the time
+- Name the model, prompt and policy versions **running then**
+- Check the result in the system it touched
+- Count what it skipped, dropped or retried
 - Name a power it didn't have, and prove it for that day
-- Name who was accountable, and at what time
-- Find out who can edit the log
-- Find every copy of the data you said you deleted
+- Name who was accountable
+- Write down where the trail goes cold. **That's as far as you can trust it.**
 
-<!-- [37:30, 0.5 min] Leave this up for photos. The first box you can't tick is where to start. -->
+<!-- [37:30, 0.75 min] Leave this up for photos. Do it before you need it. The first line you can't answer is where to start. -->
 
 ---
 
 <!-- _class: lead -->
 
-# Don't Ask If It's Done
+# How Do You Trust an Agent?
 
-## Make it show its work.
+## Only as far as you can check, track and trace it.
 
 Questions?<br>
 Miriah Peterson · @Soypete
 
-<!-- [38:00] Q&A. Likely questions:
+<!-- [38:15] Q&A. Likely questions:
 Isn't this just tracing? Traces are a good source. Ask who can edit them, how long they last, and whether
 they're sampled.
 Why not log everything? Every copy of member text is one more thing to delete.
