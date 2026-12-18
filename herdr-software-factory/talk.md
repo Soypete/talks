@@ -58,6 +58,8 @@ style: |
   section .arr { font-size: 44px; font-weight: 700; color: #6f2d5f; }
   section .two { display: flex; gap: 26px; } section .two > div { flex: 1; border: 3px solid #000; border-radius: 14px; padding: 12px 22px; background: #f5edf3; }
   section .two p { margin: 8px 0; font-size: 28px; } section .two pre { font-size: 22px; box-shadow: none; margin: 10px 0; }
+  section table tr.between td { background: #ffe3c2 !important; font-size: 24px; font-style: italic; text-align: center; }
+  section td.t { white-space: nowrap; }
   section .two p.big { font-family: "Fredoka"; font-size: 64px; font-weight: 700; color: #6f2d5f; margin: 4px 0; }
 title: "Run a Software Factory from Your Own Computer"
 description: Coordinating coding agents on one machine with typed handoffs, an ontology and a local knowledge graph
@@ -92,10 +94,10 @@ Harness Software Factory Summit · March 2027
 | Bugs fix themselves | A ticket | Nobody in the middle |
 | **What I mean** | **A developer's direction** | **The developer running it** |
 
-<div class="built">Mine speeds up and automates the software development lifecycle <b>for me</b>.</div>
+<div class="built">Mine is meant to speed up and automate the software development lifecycle <b>for me</b>.</div>
 
-<!-- [1:00, 1.5 min] The first two are fair definitions. We're not there. It's not end to end, and it doesn't take a bug and do the whole thing
-itself. I needed to enable myself. Human-driven in design, hands-off in everything else I can manage. -->
+<!-- [1:00, 1.25 min] The first two are fair definitions. We're not there. I needed to enable myself. "Meant to" is on purpose: I haven't
+measured the speed. Human-driven in design, hands-off in everything else I can manage. -->
 
 ---
 
@@ -105,7 +107,9 @@ itself. I needed to enable myself. Human-driven in design, hands-off in everythi
 
 **The factory is the part on the left.** You can swap what's on the right.
 
-<!-- [2:30, 1 min] Be exact here. Every agent process, worktree and orchestrator, plus the wiki, runs on this one machine. The models don't all
+<p class="src">Herdr runs and manages the agents. It's open source, by the herdrdev team: herdr.dev. I built the wiki plugin for it.</p>
+
+<!-- [2:15, 1 min] Be exact here. Every agent process, worktree and orchestrator, plus the wiki, runs on this one machine. The models don't all
 run there. Some are hosted, and the self-hosted ones run on separate GPU machines: a two-node cluster and a workstation. You don't need
 those machines to do this. Source: docs/my-setup.md; hardware confirmed by the owner. -->
 
@@ -121,7 +125,7 @@ those machines to do this. Source: docs/my-setup.md; hardware confirmed by the o
 | **Orchestrator** | Plan, brief, watch, check | Write code |
 | **Worker** | One task, in its own worktree | Touch another worker's files |
 
-<!-- [3:30, 1 min] The orchestrator writing no code is rule one in the orchestrator skill. If it writes code, it's a worker with no reviewer.
+<!-- [3:15, 1 min] The orchestrator writing no code is rule one in the orchestrator skill. If it writes code, it's a worker with no reviewer.
 A worker merges its own pull request, but only after I approve that exact commit. Source: skills/claude/herdr-orchestrator/SKILL.md. -->
 
 ---
@@ -130,7 +134,7 @@ A worker merges its own pull request, but only after I approve that exact commit
 
 # Starting More Agents Is the Easy Part
 
-<!-- [4:30, 0.5 min] Pause. Anybody can open six terminals. What I care about is coordination, because that's what makes code production scale. -->
+<!-- [4:15, 0.5 min] Pause. Anybody can open six terminals. What I care about is coordination, because that's what makes code production scale. -->
 
 ---
 
@@ -138,105 +142,97 @@ A worker merges its own pull request, but only after I approve that exact commit
 
 | The work has to | Or else |
 |---|---|
-| **Survive compaction** | The reason behind a choice disappears |
-| **Move to another agent** | The next one starts over |
-| **Stay coordinated** | Two agents edit the same file |
-| **Know what done means** | “Done!” is whatever the agent says |
+| **Move** to another agent | The next one starts over |
+| **Survive** compaction | The reason behind a choice disappears |
+| **Coordinate** with other work | Two agents edit the same file |
+| **Know** what **done** means | “Done!” is whatever the agent says |
 
-<!-- [5:00, 1 min] These four are the rest of the talk. A worker's transcript dies with its pane, so none of this can live in a transcript. -->
+**Compaction:** when the context window fills up, older conversation is summarized, and details can get lost.
+
+<!-- [4:45, 1 min] First we'll see why plain notes don't do this and what I changed. Then we take these four in order: move, survive, coordinate,
+know done. They're across the top of the slides. A worker's transcript dies with its pane, so none of this can live in one. -->
 
 ---
 
 ## Follow One Job Through the Factory
 
-**The job:** rewrite the instructions my agents follow. It's public, as pull request 56.
+**The job:** rewrite the instructions my agents follow. They're part of **Herdr Wiki**, the open source plugin I built.
 
 <div class="flow"><span>Claude</span><i>→</i><span>Codex</span><i>→</i><span>pi + Qwen</span><i>→</i><span>Merged</span></div>
 
 <div class="gap"><b>Three different agents had this job.</b> They never shared a conversation.</div>
 
+**pi** is a coding agent. Here it ran **Qwen**, a model I host myself.
+
 <p class="src">github.com/Soypete/herdr-wiki-plugin/pull/56 · December 11 and 12, 2026</p>
 
-<!-- [6:00, 1 min] This is the example we keep coming back to. It's the plugin's own repo, so you can look up the PR. pi is a coding agent, and here
-it was running a Qwen model I host myself. Let's see what each agent left behind. -->
+<!-- [5:45, 1 min] This is the example we keep coming back to. The PR is public, so you can look it up. Let's see what
+each agent left behind. -->
 
 ---
 
-<div class="here"><b>the flaw</b></div>
+<div class="here"><b>the flaw</b> · the fix · move · survive · coordinate · know done · where it falls short</div>
 
 ## Four Notes, One Job
 
 | Written | The note says |
 |---|---|
 | Friday 3:43 pm | “handed off to codex (no PR)” |
-| Friday 6:02 pm | “DRAFT PR #53 opened” |
-| Friday 7:06 pm | “PR #56 held as DRAFT” |
-| Saturday 7:32 pm | “PR #56 MERGED” |
+| Friday 6:02 pm | “DRAFT PR opened” |
+| Friday 7:06 pm | “PR held as DRAFT” |
+| Saturday 7:32 pm | “PR MERGED” |
 
 **Every one was true when it was written.** Which one should the next agent believe?
 
-<p class="src">Real titles, shortened. One more checkpoint, at 4:55 pm, is coming up.</p>
+<p class="src">Real titles, shortened. There's one more note, from 4:55 pm. It's coming up.</p>
 
-<!-- [7:00, 1.5 min] Put these in a folder of Markdown and let agents organize it. The next agent searches, finds four answers, reads all four and
-guesses. "Take the newest" works for this one. It doesn't work when an old decision still stands, or when two notes disagree. -->
+<!-- [6:45, 1.25 min] Put these in a folder of Markdown and let agents organize it. The next agent searches, finds four answers, reads all four and
+guesses. "Take the newest" works here. It doesn't work when an old
+decision still stands. The first draft was PR 53, and 56 replaced it. -->
 
 ---
 
-<div class="here"><b>the flaw</b></div>
+<div class="here"><b>the flaw</b> · the fix · move · survive · coordinate · know done · where it falls short</div>
 
 ## A Link Doesn't Say Why
 
-<div class="two"><div><b class="t">Plain Markdown</b><pre><code>See also: [[PR 53 draft]]</code></pre><p>Is that support? A conflict?<br>Did this replace it?</p></div><div><b class="t">A typed link</b><pre><code>supersedes: [[PR 53 draft]]</code></pre><p>That was true.<br>This replaced it.</p></div></div>
+<div class="two"><div><b class="t">Plain Markdown</b><pre><code>See also: [[first draft PR]]</code></pre><p>Is that support? A conflict?<br>Did this replace it?</p></div><div><b class="t">A typed link</b><pre><code>supersedes: [[first draft PR]]</code></pre><p>That was true.<br>This replaced it.</p></div></div>
 
 <div class="gap"><b>The flaw:</b> when agents organize their own Markdown, the meaning stays in the writer's head.</div>
 
-<!-- [8:30, 1 min] My pages are Markdown too. The format is fine. The problem is leaving each agent to invent the structure. Every model words
+<!-- [8:00, 1 min] My pages are Markdown too. The format is fine. The problem is leaving each agent to invent the structure. Every model words
 things a little differently, so the structure comes out different every time. CUT if short: say the flaw line over the previous slide. -->
 
 ---
 
-<div class="here"><b>the fix</b></div>
+<div class="here">the flaw · <b>the fix</b> · move · survive · coordinate · know done · where it falls short</div>
 
 ## Agree on the Words First
 
 An **ontology** is a short list of what things are and how they connect.
 
-| To coordinate | To remember | To connect them |
-|---|---|---|
-| handoff, backlog, blocker, plan, contract change, ack, release | decision, claim, source, entity, contradiction | supersedes, contradicts, supports, blocks, answers, part of… |
-
-**12 types. 10 links. I own the list.** Agents can suggest a new one, and I decide.
-
-<!-- [9:30, 1 min] Don't let the word scare you. It's one TOML file in the repo, starter_tbox.toml. The other four links are
-about, relates to, derived from and acknowledges. -->
-
----
-
-<div class="here"><b>the fix</b></div>
-
-## What Kind of Message Is This?
-
-| If it says | It's a |
+| If the note says | It's a |
 |---|---|
 | What happened, what didn't, and why | **Handoff** |
 | What someone should do later | **Backlog item** |
 | What we chose, and why | **Decision** |
-| How this session will do the work | **Plan** |
 | Work is stuck right now | **Blocker** |
 | Something other agents rely on changed | **Contract change** |
 
-**The agent picks when it writes**, while it still knows what it meant.
+**Those are 5 of the 12 types.** There are 10 kinds of link too. I own the list.
 
-<!-- [10:30, 1.5 min] The one people mix up is handoff and backlog. A handoff is the minutes of what happened. It never changes. A backlog item is
-open until somebody does it. If you put a to-do inside a handoff, nobody picks it up. Each type in the file has a "use when" and a
-"not when", and the agents get those as a guide. Around half of what my agents have captured is handoffs: 5,413 of 10,051 on
-December 18, 2026. -->
+<!-- [9:00, 1.5 min] Don't let the word scare you. It's one TOML file in the repo, starter_tbox.toml. The agent picks the type when it writes, while
+it still knows what it meant. People mix up handoff and backlog. A handoff is the minutes of what happened. A backlog item is open
+until somebody does it. Put a to-do inside a handoff and nobody picks it up.
+If asked, the other seven: plan, ack, release, claim, source, entity, contradiction. -->
 
 ---
 
-<div class="here"><b>the fix</b></div>
+<div class="here">the flaw · <b>the fix</b> · move · survive · coordinate · know done · where it falls short</div>
 
 ## An Agent Can't Make Up a Type
+
+To **capture** is to write a note into the wiki.
 
 ```
 $ wiki capture --type status_update --title "x" --content "done!"
@@ -250,52 +246,53 @@ REJECTED: entity_type 'status_update' violates constraint
 
 <p class="src">Real output from a throwaway wiki, list shortened.</p>
 
-<!-- [12:00, 1 min] This is the part that makes it work across models. Claude, Codex, GLM and Qwen all hit the same check. It checks the label. It
-can't check that the note is true. We'll come back to that. -->
+<!-- [10:30, 0.75 min] This is what makes it work across models. They all hit the same check. It checks the label. It can't check that the note
+is true. We'll come back to that. -->
 
 ---
 
-<div class="here"><b>the fix</b></div>
+<div class="here">the flaw · <b>the fix</b> · move · survive · coordinate · know done · where it falls short</div>
 
-## Now the Notes Are a Graph
+## Now the Notes Are a Knowledge Graph
 
 ```
-$ wiki graph <handoff: PR 65 draft> --depth 1
+$ wiki graph <handoff: draft PR> --depth 1
 
   via supersedes      handoff: blocked by worktree permissions
   via supersedes      handoff: fetch blocked on resumed worktree
-  via superseded_by   handoff: PR 65 MERGED
+  via superseded_by   handoff: PR MERGED
 ```
 
-**One question, and the next agent knows where it stands.** It lives in files on my Mac. No server.
+The notes, plus links that say why. **One question, and the next agent knows where it stands.** It's all files on my Mac.
 
-<p class="src">Real result from a different job, pull request 65. File ids replaced with short titles.</p>
+<p class="src">Real result from a different job. File ids replaced with short titles.</p>
 
-<!-- [13:00, 1 min] Agents drop notes in an inbox and one organizer files them, so they don't overwrite each other. Old notes stay. They rank
-lower and say superseded. Search still works with no extra model; semantic search is optional. -->
+<!-- [11:15, 1 min] That job was pull request 65. Agents drop notes in an inbox and one organizer files them, so they don't overwrite each other. Old notes stay. They rank
+lower and say superseded. -->
 
 ---
 
-<div class="here">What it buys: <b>surviving</b> · coordinating · knowing done</div>
+<div class="here">the flaw · the fix · <b>move</b> · survive · coordinate · know done · where it falls short</div>
 
 ## Codex Hit Its Limit. The Job Didn't Stop.
 
-| Friday | The record |
-|---|---|
-| 3:43 pm | **Claude's handoff:** what's done, what's left, what was decided, no PR yet |
-| | *Codex takes the job, then hits its usage limit* |
-| 4:55 pm | **pi's checkpoint:** “took over from codex after usage limit” |
-| 6:02 pm | **pi's handoff:** rewrite finished, draft PR open |
+<table>
+<tr><th>Friday</th><th>The record</th></tr>
+<tr><td class="t">3:43 pm</td><td><b>Claude's handoff:</b> what's done, what's left, what was decided, no PR yet</td></tr>
+<tr class="between"><td colspan="2">No note from Codex. My summary: it takes the job, then hits its usage limit</td></tr>
+<tr><td class="t">4:55 pm</td><td><b>pi's checkpoint</b>, a handoff written mid-job: “took over from codex after usage limit”</td></tr>
+<tr><td class="t">6:02 pm</td><td><b>pi's handoff:</b> rewrite finished, draft PR open</td></tr>
+</table>
 
 <div class="built">pi read <b>Claude's handoff</b>. It didn't need anybody's chat history.</div>
 
-<!-- [14:00, 1.5 min] I can't find a note from Codex on this job. It didn't matter, because the handoff was written before Claude stopped. That's
+<!-- [12:15, 1.5 min] I can't find a note from Codex on this job. It didn't matter, because the handoff was written before Claude stopped. That's
 the rule: write it down before you need it. Both Codex workers in this group moved to pi that afternoon. The docs one moved back to
 Codex the same evening. Sources: wiki handoffs 20261211T154331, 20261211T165527, 20261211T180253; contract change 20261211T173219. -->
 
 ---
 
-<div class="here">What it buys: <b>surviving</b> · coordinating · knowing done</div>
+<div class="here">the flaw · the fix · move · <b>survive</b> · coordinate · know done · where it falls short</div>
 
 ## Ask for the Record, Not the Whole Story
 
@@ -305,13 +302,12 @@ Codex the same evening. Sources: wiki handoffs 20261211T154331, 20261211T165527,
 
 <p class="src">My wiki on December 18, 2026.</p>
 
-<!-- [15:30, 1.5 min] This is how it withstands compaction. The state was never only in the context window. The worker instructions say to write a
-checkpoint at 60 to 70 thousand tokens when the window is 100 thousand, before it has to compact. Handing a job to a new agent is the
-harder version of the same problem: that one starts with no context at all. I'm showing sizes, not a measured token saving. -->
+<!-- [13:45, 1.25 min] This is how it withstands compaction. The state was never only in the context window. My workers write a checkpoint at 60 to
+70 thousand tokens when the window is 100 thousand, before it has to compact. I'm showing sizes, not a measured token saving. -->
 
 ---
 
-<div class="here">What it buys: surviving · <b>coordinating</b> · knowing done</div>
+<div class="here">the flaw · the fix · move · survive · <b>coordinate</b> · know done · where it falls short</div>
 
 ## Tell the Others Before They Build on It
 
@@ -322,15 +318,16 @@ harder version of the same problem: that one starts with no context at all. I'm 
 
 <div class="built">Neither message went to a chat. Whoever comes <b>next</b> can find them too.</div>
 
-<!-- [17:00, 1.5 min] The first one is from October, in a service with a private repo. The answer "nothing to change" is useful: that team knew
-instead of guessing. The second is from the same Friday as our job. The note went up at 3:57 and the PR merged at 6:07. I can show the
-order and the matching layout. I can't prove it would have gone wrong without the note. Another one that day told the other
-orchestrators a GPU was busy, and a release said when it was free. Sources: docs/agent-swarms-need-a-shared-wiki.md, contract changes
+**I can show you the order. I can't prove the note caused it.**
+
+<!-- [15:00, 1.25 min] The first one is from October, in a service with a private repo. The answer "nothing to change" is useful: that team knew
+instead of guessing. The second is from the same Friday as our job. The note went up at 3:57 and the PR merged at 6:07. It might
+have gone fine without the note. Sources: docs/agent-swarms-need-a-shared-wiki.md, contract changes
 20261004T201710 and 20261211T155741, PR 51. -->
 
 ---
 
-<div class="here">What it buys: surviving · coordinating · <b>knowing done</b></div>
+<div class="here">the flaw · the fix · move · survive · coordinate · <b>know done</b> · where it falls short</div>
 
 ## Decide What Done Means Before You Start
 
@@ -350,12 +347,12 @@ orchestrators a GPU was busy, and a release said when it was free. Sources: docs
 
 <p class="src">Shortened from the worker brief template in the repo.</p>
 
-<!-- [18:30, 1 min] Most worker failures go back to a brief that left something to guess. This is the human-driven part. I spend my time here.
+<!-- [16:15, 1 min] Most worker failures go back to a brief that left something to guess. This is the human-driven part. I spend my time here.
 Source: skills/claude/herdr-orchestrator/references/worker-brief.md. -->
 
 ---
 
-<div class="here">What it buys: surviving · coordinating · <b>knowing done</b></div>
+<div class="here">the flaw · the fix · move · survive · coordinate · <b>know done</b> · where it falls short</div>
 
 ## Claude Sent DeepSeek's Work Back
 
@@ -368,16 +365,16 @@ Source: skills/claude/herdr-orchestrator/references/worker-brief.md. -->
 
 <p class="src">October 2026, from the project write-up: docs/agent-swarms-need-a-shared-wiki.md</p>
 
-<!-- [19:30, 1 min] The repo for this one is private, so I'm telling you about it instead of showing it. The brief is what made this possible: Claude
+<!-- [17:15, 1 min] The repo for this one is private, so I'm telling you about it instead of showing it. The brief is what made this possible: Claude
 had a test command to run. It's one example, not a claim about which model is better. -->
 
 ---
 
-<div class="here">What it buys: surviving · coordinating · <b>knowing done</b></div>
+<div class="here">the flaw · the fix · move · survive · coordinate · <b>know done</b> · where it falls short</div>
 
 ## I Approved It. The Worker Still Didn't Merge.
 
-| Monday | Pull request 62 |
+| Monday | What happened |
 |---|---|
 | 1:19 pm | I approve the exact commit |
 | 1:36 pm | The Mac test is cancelled after 15 minutes. **It never ran a step.** |
@@ -386,12 +383,12 @@ had a test command to run. It's one example, not a claim about which model is be
 
 <div class="built">My approval was one check. <b>The missing test was my call, not the agent's.</b></div>
 
-<!-- [20:30, 1 min] The Linux tests had passed. It could have merged and told me it was fine. It stopped, said exactly what was missing, and asked.
+<!-- [18:15, 1 min] This is pull request 62. The Linux tests had passed. It could have merged and told me it was fine. It stopped, said exactly what was missing, and asked.
 CUT if short. Then we moved the Mac tests to run after merge, in pull request 63. Source: handoffs 20261214T134111 and 20261214T140043, and the PR. -->
 
 ---
 
-<div class="here"><b>where it falls short</b></div>
+<div class="here">the flaw · the fix · move · survive · coordinate · know done · <b>where it falls short</b></div>
 
 ## 402 Tests Passed. The Docs Were Wrong.
 
@@ -401,14 +398,14 @@ CUT if short. Then we moved the Mac tests to run after merge, in pull request 63
 
 <div class="gap"><b>A handoff says what an agent believed.</b> Check it against the code, the pull request and CI.</div>
 
-<p class="src">Pull request 65 · December 15, 2026</p>
+<p class="src">From the same repo · December 15, 2026</p>
 
-<!-- [21:30, 1.5 min] The page said "plan active" shows the current plan. It really sets a plan's status back to active. No test covered that
+<!-- [19:15, 1.5 min] Pull request 65. The page said "plan active" shows the current plan. It really sets a plan's status back to active. No test covered that
 sentence. The wiki did its job: it moved the work. It didn't make the work right. Handoffs 20261215T105123 and 20261215T111045. -->
 
 ---
 
-<div class="here"><b>where it falls short</b></div>
+<div class="here">the flaw · the fix · move · survive · coordinate · know done · <b>where it falls short</b></div>
 
 ## My Wiki Still Gets This One Wrong
 
@@ -419,24 +416,24 @@ Remember the first note? “handed off to codex (no PR)”
 
 **Notes go stale unless somebody closes them out.** In November, an audit flagged **702 of 3,460** pages.
 
-<!-- [23:00, 1.5 min] The note came from a different worker, so the last one didn't know to close it. I found this while building the talk. "wiki audit"
+<!-- [20:45, 1.5 min] The note came from a different worker, so the last one didn't know to close it. I found this while building the talk. "wiki audit"
 looks for notes like this: merged pull requests, dead branches, old blockers. A flag means look at it, not that it's wrong.
 Source: docs/wiki-hygiene.md, 953 findings on 702 of 3,460 pages, November 15, 2026. OWNER: recheck this note before the talk. -->
 
 ---
 
-<div class="here"><b>where it falls short</b></div>
+<div class="here">the flaw · the fix · move · survive · coordinate · know done · <b>where it falls short</b></div>
 
 ## It Found a Hole in Its Own Rules
 
-<div class="flow"><span>Backlog item</span><i>→</i><span>Worker</span><i>→</i><span>PR 72</span><i>→</i><span>Item done</span></div>
+<div class="flow"><span>Backlog item</span><i>→</i><span>Worker</span><i>→</i><span>Pull request</span><i>→</i><span>Item done</span></div>
 
 - **The rule:** “part of” has to point at a plan
 - **What we found:** notes pointing at things that weren't plans, and the check let them in
 - **Same day:** a worker picked it up, and now the capture is rejected
 
-<!-- [24:30, 1 min] This is what a backlog item is for. It was written down at 2:40 pm, separate from any handoff, and the fix merged that
-afternoon. It also tells you the rules in this thing are code, and code has bugs. CUT if short.
+<!-- [22:15, 1 min] This is what a backlog item is for. It was written down at 2:40 pm, separate from any handoff, and the fix merged that
+afternoon. It also tells you the rules in this thing are code, and code has bugs.
 Source: backlog 20261215T144005650428, PR 72. -->
 
 ---
@@ -451,7 +448,7 @@ Source: backlog 20261215T144005650428, PR 72. -->
 | **When to break a rule** | Like a test that never ran |
 | **What words the agents use** | They share them, so one agent can't change them |
 
-<!-- [25:30, 1 min] Human-driven in design, hands-off in everything else. I can do most of this from my phone. -->
+<!-- [23:15, 1 min] Human-driven in design, hands-off in everything else. I can do most of this from my phone. -->
 
 ---
 
@@ -459,14 +456,13 @@ Source: backlog 20261215T144005650428, PR 72. -->
 
 | Started: September 2026 | Today: December 2026 | Next |
 |---|---|---|
-| A capture box and a search command | Types, plans, file claims, a graph and an audit | One program to install |
+| A capture box and a search command | Types, plans, a graph, an audit, and **file claims** (who is editing what) | One program to install |
 | Notes for me and my agents | Claude, Codex and pi on the same records | Better relationships between the terms |
 | | About 4,900 pages | Measure whether it prevents conflicts |
 
 **I haven't measured that last one yet.** I can show you the handoffs. I can't show you a percentage.
 
-<!-- [26:30, 1.5 min] The first commit was September 7. Next: move the command line tool to Go as a single binary, issue 48, and add broader and
-narrower terms, issue 49. The conflict experiment is written up in the docs and hasn't been run. OWNER: update the middle column and
+<!-- [24:15, 1 min] The first commit was September 7. Next up are issues 48 and 49. The conflict experiment is written up and hasn't been run. OWNER: update the middle column and
 the date in March. -->
 
 ---
@@ -481,7 +477,7 @@ the date in March. -->
 
 <div class="built">If the next one can finish, your handoffs work. If it can't, fix the handoff before you add a third worker.</div>
 
-<!-- [28:00, 1.5 min] You can do this on the computer you already have. Number five is the test I'd run first. Use a job you don't mind losing. -->
+<!-- [25:15, 1.25 min] You can do this on the computer you already have. Number five is the test I'd run first. Use a job you don't mind losing. -->
 
 ---
 
@@ -494,4 +490,4 @@ soypete.github.io/herdr-wiki-plugin
 
 **Thank you!** · @Soypete
 
-<!-- [29:30, 0.5 min] Three agents, one job, and it still got merged. The plugin is open source, MIT licensed. Questions. -->
+<!-- [26:30, 0.5 min] Three agents, one job, and it still got merged. The plugin is open source, MIT licensed. Questions. -->
