@@ -2,8 +2,9 @@
 
 > Attribution, delegation, and audit when agents outpace human review
 
-In July 2026, a single agent working on a single evaluation task produced roughly
-17,600 reconstructed actions.
+In July 2026, an autonomous agent running a cyber-capability evaluation for OpenAI
+broke into Hugging Face. Hugging Face later recovered about 17,600 of its actions, from
+July 9 to 13, using the agent's own logs and help from an AI model.
 
 Imagine that review queue. Now imagine a software factory running a hundred agents
 continuously.
@@ -27,7 +28,9 @@ Neither is an architecture.
 ## Review is the wrong unit
 
 The useful move is to stop asking "did a human see this action?" and start asking
-three different questions, none of which requires a person at execution time.
+three different questions. Routine work can answer them without a person at execution
+time. A rare action that can't be undone, like publishing a release, can still wait for
+one.
 
 1. Could this action have happened at all?
 2. On whose authority did it happen?
@@ -103,13 +106,13 @@ full surface available elsewhere in the organization.
 ## Can we reconstruct it?
 
 The third question is answered by one append-only record per action, emitted
-whether or not the call proceeded:
+whether or not the call proceeded. It should hold:
 
 ```text
 invoking subject          who authorized this
 delegation chain          parent span, delegation depth
 originating framework     which harness made the call
-argument digest           SHA-256, not the arguments
+argument digest           keyed (HMAC), for sensitive fields
 resources touched         what data was involved
 policy decision + rule    why it was allowed or denied
 tokens, latency           what it cost
@@ -119,8 +122,10 @@ Two details matter more than they look.
 
 **Digest, not arguments.** Tool arguments routinely contain customer data, secrets,
 PII, and proprietary content. An audit trail that copies all of that into a
-long-lived log is a liability, not a control. A hash proves what was called without
-retaining what was in it.
+long-lived log is a liability, not a control. Use a keyed digest for the sensitive
+fields. A plain hash of something short can be reversed by guessing. The cost is that you
+can check whether a call had a given input, but you can't read back what was sent, so keep
+the fields you will need to search.
 
 **One instrumentation path.** Metrics should be rollups over the audit records
 rather than a second pipeline. If your dashboard and your audit log disagree, you
@@ -137,14 +142,14 @@ millions of invocations.
 
 Downstream, people review denials, exceptions, anomalies in the audit stream, and
 the first instance of any new pattern. These are reviewed by volume rather than by
-default, and they are self-prioritizing: a denial is rare and informative by
-construction.
+default. A denial tells you which rule, which agent and which person. If there are a lot
+of them, the rule may be the thing that's wrong.
 
 The middle — routine, authorized, policy-compliant execution — is the part that
 should not need a person. That is the whole point of building the factory.
 
 A denial queue is a far better review artifact than an approval queue. "Policy
-denied 47 actions this week, here is which rule, which agent, which human, and
+denied 47 actions this week" (an illustrative number), "here is which rule, which agent, which human, and
 which resource" is a document someone can actually read. Seventeen thousand
 approvals is not.
 
@@ -179,6 +184,6 @@ the queue.
 ## References
 
 - Hugging Face — *Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident*
-- NIST SP 800-162 — *Attribute Considerations for Access Control Systems*
+- NIST SP 800-162 — *Guide to Attribute Based Access Control (ABAC) Definition and Considerations*
 - [Agentware](https://github.com/HaikeiLabs/Agentware) — policy enforcement and audit middleware
 - *The Context Engineering Manifesto* — Haikei Labs
