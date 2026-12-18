@@ -8,18 +8,24 @@
 
 ## Abstract
 
-When an agent says “done,” you still need to know what it actually did. A transcript shows what the model said. It doesn’t tell you what the runtime allowed, whether a tool executed, or whether the thing you expected actually changed.
+When an agent says it has completed a task, how do you trust that it’s actually been done? Between people, accountability has always meant showing your work. So how does an agent show its work, besides just telling you, when what it tells you could be a blatant lie?
 
-I’ll walk through a tool call from an agent workflow I run: from the model’s proposed action to the policy decision and the downstream result. The model can take a different path on the next run. The boundary is deterministic: given the same identity, operation, scope and policy inputs, the decision doesn’t depend on another model’s judgment. We’ll compare an allowed action with a denied one, and verify both against the destination rather than taking the agent’s word for it.
+There are several ways to ensure the work was done. Some are proactive: permissions the agent never gets, checks before it starts, limits written in code. Some are reactive: decision logs, deletion records, and the audit logs of the systems it touched.
 
-The point isn’t to make the model predictable or to record everything it sees. It’s to make the parts you own inspectable: what the agent tried, what it was allowed to do, and what changed. You’ll leave with a checklist for instrumenting and governing one consequential action in your own harness.
+I’ll walk one synthetic message through a Discord moderation agent I built. We’ll go through its steps: the guardrails, the thinking, the loops, the tool calls, the AI calls and the systems it accessed, all the way to the audit logs. At each step we’ll ask what we can prove was done, what we can prove wasn’t, and who was accountable at that point in time. Some steps leave gaps in the evidence, and I’ll show you those in the code.
+
+This agent has a human in the loop: it flags a message and a person decides. I’ll compare it with a hypothetical autonomous version that deletes messages on its own, and look at what governance and compliance need from each. You’ll leave with a checklist for finding the gaps in your own agent’s evidence.
 
 ## Takeaways
 
-- Separate the model’s proposal, the policy decision, tool execution, and the verified outcome.
-- Set a deterministic boundary for a covered action without dictating the model’s entire path.
-- Collect enough evidence to explain an allow or a deny without recording sensitive inputs by default.
+- Treat what an agent says it did, including its stated reasoning, as a claim. Check it against records the model didn’t write.
+- Use proactive controls to limit what can happen and reactive records to show what did happen. Know which one supports each statement you make about your agent.
+- Trace an outcome back to a specific time, the model and rules in force, the systems accessed, and an accountable person, for both human-in-the-loop and autonomous agents.
 
 ## Demo preparation (not part of the submitted abstract)
 
-Pick one supported workflow that Miriah or Colin can reproduce in a clean test workspace. Capture a real allow and a real deny with synthetic data, and independently verify presence or absence of the expected artifact. Verify the actor, policy decision, and actual tool path before naming a harness or promising a live demo. If a trace is missing, present the missing evidence honestly; it is not proof that nothing ran. No blanket guarantee about actions outside the enforced path.
+- Use the [Clef Discord moderator](https://github.com/Soypete/soypete-agent-tutorials/tree/main/projects/clef-moderator) with synthetic messages only. It flags messages for a person and never takes a moderation action.
+- Most of it has been tested offline, not on a live server. Say so, and don’t present offline output as production data.
+- Label the autonomous version as hypothetical every time it appears.
+- Missing evidence isn’t proof that nothing happened. Show the gaps as gaps.
+- Not a company pitch. No legal advice and no claim of compliance.
