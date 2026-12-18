@@ -12,20 +12,22 @@ When an agent says it has completed a task, how do you trust that it’s actuall
 
 There are several ways to ensure the work was done. Some are proactive: permissions the agent never gets, checks before it starts, limits written in code. Some are reactive: decision logs, deletion records, and the audit logs of the systems it touched.
 
-I’ll walk one synthetic message through a Discord moderation agent I built. We’ll go through its steps: the guardrails, the thinking, the loops, the tool calls, the AI calls and the systems it accessed, all the way to the audit logs. At each step we’ll ask what we can prove was done, what we can prove wasn’t, and who was accountable at that point in time. Some steps leave gaps in the evidence, and I’ll show you those in the code.
+I’ll walk one synthetic message through a Discord moderation agent I built. The agent works on its own, but the only thing it can do about a message is escalate it. That sounds safe, and it can still go wrong: it can miss a message, drop one, or tell you something was deleted when a copy is still sitting there. So this talk is about how to check, track, and trace what an agent did when it doesn’t work.
 
-This agent has a human in the loop: it flags a message and a person decides. I’ll compare it with a hypothetical autonomous version that deletes messages on its own, and look at what governance and compliance need from each. You’ll leave with a checklist for finding the gaps in your own agent’s evidence.
+We’ll go through its steps: the guardrails, the thinking, the loops, the tool calls, the AI calls and the systems it accessed, all the way to the audit logs. At each step we’ll ask what we can prove was done, what we can prove wasn’t, and who was accountable at that point in time. Some steps leave gaps in the evidence, and I’ll show you those in the code.
+
+Governance and compliance depend on those answers, whether a person approves each action or the agent acts alone. You’ll leave with a checklist for tracing a failure in your own agent and finding the gaps before you need the evidence.
 
 ## Takeaways
 
 - Treat what an agent says it did, including its stated reasoning, as a claim. Check it against records the model didn’t write.
 - Use proactive controls to limit what can happen and reactive records to show what did happen. Know which one supports each statement you make about your agent.
-- Trace an outcome back to a specific time, the model and rules in force, the systems accessed, and an accountable person, for both human-in-the-loop and autonomous agents.
+- When something goes wrong, trace it back to a specific time, the model and rules in force, the systems accessed, and an accountable person, for both human-in-the-loop and autonomous agents.
 
 ## Demo preparation (not part of the submitted abstract)
 
-- Use the [Clef Discord moderator](https://github.com/Soypete/soypete-agent-tutorials/tree/main/projects/clef-moderator) with synthetic messages only. It flags messages for a person and never takes a moderation action.
+- Use the [Clef Discord moderator](https://github.com/Soypete/soypete-agent-tutorials/tree/main/projects/clef-moderator) with synthetic messages only. All it can do is escalate a message to a person; it never takes a moderation action. Don’t call it a human-in-the-loop agent.
 - Most of it has been tested offline, not on a live server. Say so, and don’t present offline output as production data.
-- Label the autonomous version as hypothetical every time it appears.
+- Label any version that can act on its own, such as deleting a message, as hypothetical.
 - Missing evidence isn’t proof that nothing happened. Show the gaps as gaps.
 - Not a company pitch. No legal advice and no claim of compliance.
