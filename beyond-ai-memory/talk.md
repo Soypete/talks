@@ -12,7 +12,7 @@ description: "Why semantic context is the missing layer in agentic MLOps"
 
 ## Why Semantic Context Is the Missing Layer in Agentic MLOps
 
-Miriah Peterson · CEO, Haikai Labs
+Miriah Peterson · CEO, Haikei Labs
 
 MLOps World | GenAI Summit 2026
 
@@ -431,5 +431,5 @@ Then intelligence can become precise, personalized, and production-ready.
 
 ### Why Semantic Context Is the Missing Layer in Agentic MLOps
 
-Miriah Peterson · Haikai Labs
+Miriah Peterson · Haikei Labs
 

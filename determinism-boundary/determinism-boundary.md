@@ -225,4 +225,4 @@ That is the Determinism Boundary.
 - Wei et al. — *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*
 - Yao et al. — *ReAct: Synergizing Reasoning and Acting in Language Models*
 - Yao et al. — *Tree of Thoughts: Deliberate Problem Solving with Large Language Models*
-- *The Context Engineering Manifesto* — Haikai Labs
+- *The Context Engineering Manifesto* — Haikei Labs

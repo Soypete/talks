@@ -127,7 +127,7 @@ The point is not that a model cannot discuss exercise. The point is that reliabl
 
 ## The Neural Proxy
 
-Haikai Labs is building toward a middleware layer that sits between an agent and the systems it can affect: a Neural Proxy for semantic context and governed action.
+Haikei Labs is building toward a middleware layer that sits between an agent and the systems it can affect: a Neural Proxy for semantic context and governed action.
 
 The layer can:
 

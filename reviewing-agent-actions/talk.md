@@ -20,7 +20,7 @@ AI Software Factory Summit
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building AI systems since 2022
 
@@ -382,7 +382,7 @@ not the queue.
 **You Cannot Review Every Agent Action**
 
 Miriah Peterson · @Soypete
-Haikai Labs
+Haikei Labs
 
 ---
 
@@ -396,4 +396,4 @@ July 2026 technical timeline
 **Agentware** — policy enforcement and audit middleware
 [github.com/HaikeiLabs/Agentware](https://github.com/HaikeiLabs/Agentware)
 
-**The Context Engineering Manifesto** — Haikai Labs
+**The Context Engineering Manifesto** — Haikei Labs

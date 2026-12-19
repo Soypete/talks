@@ -104,17 +104,16 @@ markdown and git tooling.
 
 - Speaker: Miriah Peterson
 - Email: captainnobody1@gmail.com
-- Speaker title: CEO, Haikai Labs
-- Company: Haikai Labs
+- Speaker title: CEO, Haikei Labs
+- Company: Haikei Labs
 - Company website: [Confirm and add URL]
 - Country of residence: [Confirm]
 - Co-speakers: None currently
 
 ## Speaker bio
 
-Miriah Peterson is CEO of Haikai Labs, where she is building a Sovereign Context
-Layer for reliable AI. An engineer and educator focused on data engineering and AI
-infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
+Miriah Peterson is CEO of Haikei Labs. An engineer and educator focused on data engineering
+and AI infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
 Tailscale, MX, and Nav. She created SoyPete Tech, teaches for Boot.dev and
 O'Reilly, and hosts Domesticating AI.
 
