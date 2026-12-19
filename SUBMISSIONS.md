@@ -44,7 +44,7 @@ No acceptance/rejection decision reported. Nashville may create a difficult turn
 | Agent Substrate Day, SLC | Nov 9 | **Sep 30** | `sandboxes-are-not-guardrails` | ready |
 | AI Native DevCon, Brooklyn | Nov 3–4 | **Oct 1** | `agentcon-scoped-knowledge` | ready |
 | AgenticCon, SF | — | confirm | `herdr-wiki-shared-memory` | ready |
-| AI Software Factory Summit | — | confirm | `reviewing-agent-actions` | ready |
+| AI Software Factory Summit, Hollywood, FL | Feb 23, 2027, 10:30 AM | closed | `reviewing-agent-actions` | **accepted** ([schedule](https://moderne.ai/ai-software-factory/schedule)) |
 
 ## Submit next
 

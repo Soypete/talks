@@ -177,4 +177,4 @@ it.
 - Kuhn et al. — *CLAM: Selective Clarification for Ambiguous Questions*
 - Kalai et al. — *Why Language Models Hallucinate*
 - NIST SP 800-162 — *Attribute Considerations for Access Control Systems*
-- *The Context Engineering Manifesto* — Haikai Labs
+- *The Context Engineering Manifesto* — Haikei Labs

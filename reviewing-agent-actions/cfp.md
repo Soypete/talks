@@ -2,7 +2,9 @@
 
 **Event:** AI Software Factory Summit (Moderne)
 **Details:** https://moderne.ai/ai-software-factory
-**CFP close date:** [Confirm on the site before submitting]
+**Status:** Accepted. The CFP is closed. Tuesday, February 23, 2027, 10:30 to 11:30 AM Eastern, Trust & Verification track, room Hemisphere ([schedule](https://www.moderne.ai/ai-software-factory/schedule), checked December 18, 2026)
+
+> The title, description and takeaways below are the accepted text, so they are unchanged. The talk is more careful in four places; see "Where the talk differs from this text" at the end.
 
 ---
 
@@ -80,25 +82,31 @@ Intermediate. For engineers and engineering leaders operating agents at volume.
 ## Speaker
 
 - **Name:** Miriah Peterson
-- **Title:** CEO, Haikai Labs
+- **Title:** CEO, Haikei Labs
 - **Email:** captainnobody1@gmail.com
 - **Twitter/X:** @Soypete
 - **Website:** https://soypete.tech/
 
 ## Speaker bio
 
-Miriah Peterson is CEO of Haikai Labs, where she is building a Sovereign Context
-Layer for reliable AI. An engineer and educator focused on data engineering and AI
-infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
+Miriah Peterson is CEO of Haikei Labs. An engineer and educator focused on data engineering
+and AI infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
 Tailscale, MX, and Nav. She created SoyPete Tech, teaches for Boot.dev and
 O'Reilly, and hosts the Domesticating AI podcast.
 
 ## Notes for reviewers
 
 Vendor-neutral. The audit record shape shown is from Agentware, which is
-MIT-licensed open source, and appears as one implementation of the pattern rather
+Apache-2.0-licensed open source, and appears as one implementation of the pattern rather
 than as a product pitch. The incident figures come from Hugging Face's published
 technical timeline.
+
+## Where the talk differs from this text
+
+- **"Do not require a human at execution time":** the talk adds an exception. A rare action you can't take back can still wait for a person.
+- **"Argument digest":** the talk says keyed digest, because a plain hash of short input can be guessed. It also says what you lose: you can't read the input back.
+- **"Rare and self-prioritizing" denials:** the talk doesn't promise that. A long denial list can mean a bad rule.
+- **The audit record:** the talk shows what a record should hold. Agentware's core record does not have every field today: it stores raw arguments, and has no resources, token or latency fields.
 
 ## Related writing
 

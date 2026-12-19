@@ -18,7 +18,7 @@ Miriah Peterson · @Soypete
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building AI systems since 2022
 

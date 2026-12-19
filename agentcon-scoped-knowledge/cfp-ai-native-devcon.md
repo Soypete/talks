@@ -97,14 +97,14 @@ before expanding the scope.
 ## Speaker
 
 - **Name:** Miriah Peterson
-- **Title:** CEO, Haikai Labs
+- **Title:** CEO, Haikei Labs
 - **Email:** captainnobody1@gmail.com
 - **Twitter/X:** @Soypete
 - **Website:** https://soypete.tech/
 
 ## Speaker bio
 
-Miriah Peterson is CEO of Haikai Labs, where she is building a Sovereign Context
+Miriah Peterson is CEO of Haikei Labs, where she is building a Sovereign Context
 Layer for reliable AI. An engineer and educator focused on data engineering and AI
 infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
 Tailscale, MX, and Nav. She created SoyPete Tech, teaches for Boot.dev and
@@ -112,7 +112,7 @@ O'Reilly, and hosts the Domesticating AI podcast.
 
 ## Notes for reviewers
 
-The tools demonstrated are open source. Haikai Labs' work informs the framing, but
+The tools demonstrated are open source. Haikei Labs' work informs the framing, but
 the session is about the architectural pattern and its measured tradeoffs, not a
 product.
 

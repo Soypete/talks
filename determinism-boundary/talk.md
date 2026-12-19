@@ -19,7 +19,7 @@ AI Native DevCon · Brooklyn
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building AI systems since 2022
 
@@ -380,13 +380,13 @@ If the policy says no, the answer is no —
 **The Determinism Boundary**
 
 Miriah Peterson · @Soypete
-Haikai Labs
+Haikei Labs
 
 ---
 
 ## Sources
 
-**The Context Engineering Manifesto** — Haikai Labs
+**The Context Engineering Manifesto** — Haikei Labs
 
 **Hugging Face** — [Anatomy of a Frontier Lab Agent Intrusion](https://huggingface.co/blog/agent-intrusion-technical-timeline),
 July 2026 technical timeline

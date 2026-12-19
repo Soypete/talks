@@ -2,7 +2,7 @@
 
 **Target event:** MLOps World  
 **Track recommendation:** AI Engineering / Production Reliability / Data Governance  
-**Strategic goal:** Position Haikai as the essential “Semantic Background” for production agents, moving the industry from prompt engineering to semantic engineering.
+**Strategic goal:** Position Haikei as the essential “Semantic Background” for production agents, moving the industry from prompt engineering to semantic engineering.
 
 ## 1. CFP Submission
 
@@ -27,8 +27,8 @@ This session provides a practical model for building agents that personalize beh
 ### Why This Talk?
 
 - **Solves a real problem:** MLOps engineers are struggling with retrieval accuracy and security; this offers a structural solution rather than another tool.
-- **Category creation:** Introduces Haikai’s core differentiator—lexicon, semantics, and pragmatics—to an audience that needs reliability and precision.
-- **Vendor-neutral but Haikai-aligned:** The talk presents an architectural pattern that maps directly to Haikai’s Neural Proxy capabilities.
+- **Category creation:** Introduces Haikei’s core differentiator—lexicon, semantics, and pragmatics—to an audience that needs reliability and precision.
+- **Vendor-neutral but Haikei-aligned:** The talk presents an architectural pattern that maps directly to Haikei’s Neural Proxy capabilities.
 
 ## 2. Talk Outline and Key Talking Points
 

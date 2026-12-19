@@ -19,7 +19,7 @@ Agent Substrate Day · Salt Lake City
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building AI systems since 2022
 
@@ -341,7 +341,7 @@ The agent will keep asking *"what can I do from here?"*
 **Sandboxes Are Not Guardrails**
 
 Miriah Peterson · @Soypete
-Haikai Labs
+Haikei Labs
 
 ---
 

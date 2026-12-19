@@ -19,7 +19,7 @@ AgentCon / MCP Con · October 23, 2026
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building AI systems since 2022
 
@@ -706,7 +706,7 @@ a real operational cost of treating a self-hosted model as infrastructure. -->
 
 # Miriah Peterson · @Soypete
 
-## CEO, Haikai Labs
+## CEO, Haikei Labs
 
 ## Co-host, **Domesticating AI** podcast
 
@@ -935,7 +935,7 @@ Go · Python · TypeScript
 [github.com/HaikeiLabs/Agentware](https://github.com/HaikeiLabs/Agentware)
 
 <!-- Agentware is a port of Forge's pattern to other languages, now maintained at
-Haikai Labs. Keep the focus on reliability mechanisms here; the policy and audit
+Haikei Labs. Keep the focus on reliability mechanisms here; the policy and audit
 story is its own talk. -->
 
 ---

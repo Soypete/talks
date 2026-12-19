@@ -20,7 +20,7 @@ KubeCon + CloudNativeCon Europe 2027
 
 ## Who Am I?
 
-- CEO of Haikai Labs
+- CEO of Haikei Labs
 - Co-host of the **Domesticating AI** podcast
 - Building local and cloud-native agent harnesses
 - Building AI systems since 2022
