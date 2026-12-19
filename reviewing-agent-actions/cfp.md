@@ -89,13 +89,10 @@ Intermediate. For engineers and engineering leaders operating agents at volume.
 
 ## Speaker bio
 
-Miriah Peterson is CEO of Haikei Labs, where she is building a Sovereign Context
-Layer for reliable AI. An engineer and educator focused on data engineering and AI
-infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
+Miriah Peterson is CEO of Haikei Labs. An engineer and educator focused on data engineering
+and AI infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave,
 Tailscale, MX, and Nav. She created SoyPete Tech, teaches for Boot.dev and
 O'Reilly, and hosts the Domesticating AI podcast.
-
-> **Owner: check this bio.** "Sovereign Context Layer" is not current brand copy, according to your DevSum notes. Give the organizers a replacement if they are still using this version.
 
 ## Notes for reviewers
 
