@@ -12,7 +12,7 @@ The talk is designed for either in-person format and can be adapted for the Nove
 
 ## Is there anything in this talk you'll be promoting?
 
-Yes. The talk presents Haikei Labs' architectural perspective on the Sovereign Context Layer and Neural Proxy. It is framed as a vendor-neutral pattern and includes open architectural concepts rather than a product demonstration.
+Yes. The talk presents Haikei Labs' architectural perspective on the Neural Proxy. It is framed as a vendor-neutral pattern and includes open architectural concepts rather than a product demonstration.
 
 ## Session description
 
@@ -78,13 +78,13 @@ Kubernetes, OpenTelemetry, Open Policy Agent, Model Context Protocol, LangChain,
 
 ## Speaker bio
 
-Miriah Peterson is CEO of Haikei Labs, where she is building a Sovereign Context Layer for reliable AI. An engineer and educator focused on data engineering and AI infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave, Tailscale, MX, and Nav. She created SoyPete Tech, teaches for Boot.dev and O'Reilly, and hosts Domesticating AI.
+Miriah Peterson is CEO of Haikei Labs. An engineer and educator focused on data engineering and AI infrastructure, she has built production systems at SchoolAI, Agility Ads, Weave, Tailscale, MX, and Nav. She created SoyPete Tech, teaches for Boot.dev and O'Reilly, and hosts Domesticating AI.
 
 ## Form responses
 
 - Have you presented this talk, or related material before?: No / [Confirm before submission]
 - If yes, where and when?: Not applicable unless the answer changes.
-- Is anything being promoted?: Yes — Haikei Labs' Sovereign Context Layer and Neural Proxy, presented as an architectural pattern.
+- Is anything being promoted?: Yes — Haikei Labs' Neural Proxy, presented as an architectural pattern.
 - Permission or organizational clearance: Yes / [Confirm]
 - Agree to be recorded and share slides: Yes, to both / [Confirm]
 - May the committee contact me about refinements?: Yes, that's fine!
